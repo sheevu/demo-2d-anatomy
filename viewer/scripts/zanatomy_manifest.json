@@ -1,0 +1,109 @@
+[
+ {
+  "id": "lung_r",
+  "name": "Right lung",
+  "hindi": "दायाँ फेफड़ा",
+  "latin": "Pulmo dexter",
+  "system": "Respiratory",
+  "region": "Trunk",
+  "color": "#4f9fe8",
+  "note": "From the Z-Anatomy atlas, aligned to the body by position (approximate).",
+  "center": [
+   -0.0667,
+   0.413,
+   0.0097
+  ],
+  "size": [
+   0.1285,
+   0.2596,
+   0.1857
+  ],
+  "sourceFiles": [
+   "Superior lobe of right lung",
+   "Middle lobe of right lung",
+   "Inferior lobe of right lung"
+  ],
+  "conceptIds": [],
+  "asset": "zanatomy",
+  "source": "Z-Anatomy (CC BY-SA 4.0)"
+ },
+ {
+  "id": "lung_l",
+  "name": "Left lung",
+  "hindi": "बायाँ फेफड़ा",
+  "latin": "Pulmo sinister",
+  "system": "Respiratory",
+  "region": "Trunk",
+  "color": "#4f9fe8",
+  "note": "From the Z-Anatomy atlas, aligned to the body by position (approximate).",
+  "center": [
+   0.0696,
+   0.4123,
+   0.0095
+  ],
+  "size": [
+   0.121,
+   0.2639,
+   0.1843
+  ],
+  "sourceFiles": [
+   "Superior lobe of left lung",
+   "Inferior lobe of left lung"
+  ],
+  "conceptIds": [],
+  "asset": "zanatomy",
+  "source": "Z-Anatomy (CC BY-SA 4.0)"
+ },
+ {
+  "id": "thyroid",
+  "name": "Thyroid gland",
+  "hindi": "थायरॉइड ग्रंथि",
+  "latin": "Glandula thyroidea",
+  "system": "Endocrine",
+  "region": "Head",
+  "color": "#f09a45",
+  "note": "From the Z-Anatomy atlas, aligned to the body by position (approximate).",
+  "center": [
+   -0.0006,
+   0.5829,
+   0.007
+  ],
+  "size": [
+   0.0486,
+   0.0341,
+   0.0416
+  ],
+  "sourceFiles": [
+   "Thyroid gland"
+  ],
+  "conceptIds": [],
+  "asset": "zanatomy",
+  "source": "Z-Anatomy (CC BY-SA 4.0)"
+ },
+ {
+  "id": "spinal_cord",
+  "name": "Spinal cord",
+  "hindi": "मेरुरज्जु",
+  "latin": "Medulla spinalis",
+  "system": "Nervous",
+  "region": "Trunk",
+  "color": "#e8d27a",
+  "note": "From the Z-Anatomy atlas, aligned to the body by position (approximate).",
+  "center": [
+   -0.0001,
+   0.4128,
+   -0.0494
+  ],
+  "size": [
+   0.0148,
+   0.4905,
+   0.06
+  ],
+  "sourceFiles": [
+   "White matter of spinal cord"
+  ],
+  "conceptIds": [],
+  "asset": "zanatomy",
+  "source": "Z-Anatomy (CC BY-SA 4.0)"
+ }
+]

@@ -1,142 +1,90 @@
-import React from 'react';
-import { AtlasHeader } from './components/AtlasHeader';
-import { BodyRegionNav } from './components/BodyRegionNav';
-import { MacroSystemNav } from './components/MacroSystemNav';
-import { AtlasViewport } from './components/AtlasViewport';
-import { ClinicalDrawer } from './components/ClinicalDrawer';
-import { useAnatomyStore } from './store/anatomyStore';
-
-function StatusBar() {
-  const { selectedModel, hoveredModel, bodyRegion, macroSystem } = useAnatomyStore();
-  const current = hoveredModel || selectedModel;
-
-  return (
-    <footer
-      style={{
-        position: 'absolute',
-        bottom: 0,
-        left: 0,
-        right: 0,
-        height: '34px',
-        background: 'rgba(10, 15, 26, 0.94)',
-        borderTop: '1px solid rgba(56, 189, 248, 0.15)',
-        backdropFilter: 'blur(10px)',
-        display: 'flex',
-        alignItems: 'center',
-        padding: '0 16px',
-        fontSize: '12px',
-        color: '#94A3B8',
-        zIndex: 35,
-        gap: '14px',
-      }}
-    >
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-        <span
-          style={{
-            display: 'inline-block',
-            width: '8px',
-            height: '8px',
-            borderRadius: '50%',
-            background: '#10B981',
-            boxShadow: '0 0 6px #10B981',
-          }}
-        />
-        <strong style={{ color: '#F8FAFC', fontSize: '11px', letterSpacing: '0.4px' }}>
-          BODYPARTS3D ATLAS ENGINE
-        </strong>
-      </div>
-
-      <span style={{ color: 'rgba(148, 163, 184, 0.3)' }}>|</span>
-
-      <span style={{ fontSize: '11px' }}>
-        Region: <span style={{ color: '#F59E0B', fontWeight: 600 }}>{bodyRegion}</span>
-      </span>
-
-      <span style={{ color: 'rgba(148, 163, 184, 0.3)' }}>|</span>
-
-      <span style={{ fontSize: '11px' }}>
-        System: <span style={{ color: '#38BDF8', fontWeight: 600 }}>{macroSystem}</span>
-      </span>
-
-      {current && (
-        <>
-          <span style={{ color: 'rgba(148, 163, 184, 0.3)' }}>|</span>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span
-              style={{
-                fontSize: '10px',
-                padding: '1px 6px',
-                borderRadius: '4px',
-                background: hoveredModel ? 'rgba(56, 189, 248, 0.2)' : 'rgba(245, 158, 11, 0.2)',
-                color: hoveredModel ? '#38BDF8' : '#F59E0B',
-                fontWeight: 700,
-                border: `1px solid ${hoveredModel ? 'rgba(56, 189, 248, 0.4)' : 'rgba(245, 158, 11, 0.4)'}`,
-              }}
-            >
-              {hoveredModel ? 'HOVER' : 'SELECTED'}
-            </span>
-            <span style={{ color: '#F1F5F9', fontWeight: 600, fontSize: '12px' }}>
-              {current.name}
-            </span>
-            <span style={{ color: '#94A3B8', fontStyle: 'italic', fontSize: '11px' }}>
-              ({current.latin})
-            </span>
-            <span style={{ color: '#F59E0B', fontSize: '11px' }}>
-              • {current.hindi}
-            </span>
-            <span style={{ color: '#64748B', fontSize: '10px', marginLeft: '4px' }}>
-              [{current.conceptId}]
-            </span>
-          </div>
-        </>
-      )}
-
-      <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '16px', fontSize: '11px', color: '#64748B' }}>
-        <span>🖱 Left Drag: Rotate</span>
-        <span>🖱 Right Drag: Pan</span>
-        <span>⚙ Wheel: Zoom</span>
-        <span>👆 Click: Select & Inspect</span>
-      </div>
-    </footer>
-  );
-}
+import { useEffect, useState } from 'react';
+import { Scene } from './components/Scene';
+import { Details } from './components/Details';
+import type { Structure, View } from './data/types';
+import { useAtlas } from './store/anatomyStore';
+import { REGIONS, SYSTEMS, T } from './data/i18n';
 
 export default function App() {
-  React.useEffect(() => {
-    (window as any).__ANATOMY_STORE__ = useAnatomyStore;
+  const [all, setAll] = useState<Structure[]>([]);
+  const [error, setError] = useState(false);
+  const [query, setQuery] = useState('');
+  const [open, setOpen] = useState(false); // phone: view controls folded away
+  const a = useAtlas();
+  const { lang } = a;
+
+  useEffect(() => {
+    fetch(`${import.meta.env.BASE_URL}anatomy/manifest.json`)
+      .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then(setAll)
+      .catch(() => setError(true));
   }, []);
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+
+  const q = query.trim().toLowerCase();
+  const results = q
+    ? all.filter((s) => s.system !== 'Skin' && [s.name, s.hindi, s.latin].some((v) => v.toLowerCase().includes(q))).slice(0, 8)
+    : [];
+  const selected = all.find((s) => s.id === a.selected);
+  const pick = (s: Structure) => {
+    setQuery('');
+    a.focus({ selected: s.id, isolated: null, view: 'front', explode: false, hidden: a.hidden.filter((h) => h !== s.id) });
+  };
 
   return (
-    <div
-      style={{
-        width: '100vw',
-        height: '100vh',
-        overflow: 'hidden',
-        position: 'relative',
-        background: '#090D16',
-        color: '#F8FAFC',
-        fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-        display: 'flex',
-        flexDirection: 'column',
-      }}
-    >
-      {/* Top Header Bar */}
-      <AtlasHeader />
-
-      {/* Level 1: Body Regions */}
-      <BodyRegionNav />
-
-      {/* Level 2: Macro Systems */}
-      <MacroSystemNav />
-
-      {/* 3D Viewport Area */}
-      <main style={{ flex: 1, position: 'relative', overflow: 'hidden' }}>
-        <AtlasViewport />
-        <ClinicalDrawer />
+    <div className="app">
+      <main className="stage">
+        {error ? <p className="fallback" role="alert">{T.failed[lang]}</p> : all.length ? <Scene all={all} /> : <p className="fallback">{T.loading[lang]}</p>}
       </main>
 
-      {/* Bottom Status & Diagnostic Bar */}
-      <StatusBar />
+      <header className="top">
+        <div className="brand"><b>VedaShield AI</b><span>{T.title[lang]}</span></div>
+        <div className="search">
+          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={T.search[lang]} aria-label={T.search[lang]}
+            onKeyDown={(e) => { if (e.key === 'Enter' && results[0]) pick(results[0]); if (e.key === 'Escape') setQuery(''); }} />
+          {results.length > 0 && (
+            <ul>{results.map((s) => <li key={s.id}><button onClick={() => pick(s)}>{s.name} · {s.hindi}</button></li>)}</ul>
+          )}
+        </div>
+        <button className="chip" onClick={() => a.set({ lang: lang === 'en' ? 'hi' : 'en' })}>{lang === 'en' ? 'हिन्दी' : 'English'}</button>
+        <button className="chip" onClick={() => { setQuery(''); a.reset(); }}>{T.reset[lang]}</button>
+      </header>
+
+      <button className="chip tools-toggle" aria-expanded={open} aria-controls="view-tools" onClick={() => setOpen(!open)}>{T.controls[lang]}</button>
+      <div id="view-tools" className={`tools ${open ? 'open' : ''}`}>
+        <div className="row">
+          {(['front', 'back', 'left', 'right', 'top'] as View[]).map((v) => (
+            <button key={v} className="chip" aria-pressed={a.view === v} onClick={() => a.focus({ view: v })}>{T[v][lang]}</button>
+          ))}
+        </div>
+        <div className="row">
+          <select aria-label="Region" value={a.region} onChange={(e) => a.focus({ region: e.target.value, selected: null, isolated: null })}>
+            {REGIONS.map((r) => <option key={r.id} value={r.id}>{r[lang]}</option>)}
+          </select>
+          <button className="chip" aria-pressed={a.labels} onClick={() => a.set({ labels: !a.labels })}>{T.labels[lang]}</button>
+          <button className="chip" aria-pressed={a.explode} onClick={() => a.focus({ explode: !a.explode })}>{T.explode[lang]}</button>
+        </div>
+        <label className="shell">{T.body[lang]}
+          <input type="range" min="0" max="1" step="0.05" value={a.shell} onChange={(e) => a.set({ shell: Number(e.target.value) })} />
+        </label>
+      </div>
+
+      {selected && <Details s={selected} />}
+
+      <footer className="bottom">
+        <nav aria-label={T.system[lang]}>
+          {SYSTEMS.map((s) => (
+            <button key={s.id} className="pill" aria-pressed={a.system === s.id}
+              onClick={() => a.focus({ system: s.id, selected: null, isolated: null, hidden: [] })}>{s[lang]}</button>
+          ))}
+        </nav>
+        <p>{T.safety[lang]} {T.missing[lang]}</p>
+        <p className="credit">
+          BodyParts3D, © The Database Center for Life Science. Repository notice: CC BY-SA 2.1 Japan; current official terms:{' '}
+          <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noreferrer">CC BY 4.0</a>. Meshes merged and simplified. Lungs, thyroid, spinal cord:{' '}
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">Z-Anatomy, CC BY-SA 4.0</a>.
+        </p>
+      </footer>
     </div>
   );
 }

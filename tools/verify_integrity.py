@@ -44,7 +44,12 @@ def verify_models():
         os.path.join(TEMPLATES_DIR, 'Z-Biomechanics', 'Startup.blend')
     ]
     for bf in blend_files:
+        name = os.path.basename(os.path.dirname(bf))
         if os.path.exists(bf):
+            with open(bf, 'rb') as fh:
+                if fh.read(40).startswith(b'version https://git-lfs'):
+                    print(f"NOT DOWNLOADED: {name}/Startup.blend is only a Git LFS pointer (run: git lfs pull)")
+                    continue
             sz_mb = os.path.getsize(bf) / (1024 * 1024)
             print(f"PASS: Found Blender workspace {os.path.basename(os.path.dirname(bf))}/Startup.blend ({sz_mb:.2f} MB)")
         else:

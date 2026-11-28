@@ -41,9 +41,9 @@ demo-2d-anatomy/
 │   └── Human-Anatomy-Atlas/      # Standalone Human Atlas environment (Blender 3.0)
 │
 ├── viewer/                       # Interactive Anatomy 3D Atlas Web Application
-│   ├── src/                      # React Three Fiber, PBR shaders, Zustand store, clinical drawer
-│   ├── public/models/            # 59 calibrated BodyParts3D OBJ meshes across all 5 body regions
-│   ├── public/models_manifest.json # Trilingual metadata (English, Latin, Hindi), volume & bounds
+│   ├── src/                      # React Three Fiber scene, Zustand store, detail panel, Hindi/English text
+│   ├── public/anatomy/           # Compressed GLB files per body system + manifest.json
+│   ├── scripts/                  # Model build, export and compression scripts
 │   └── package.json              # Web app dependencies & build scripts
 
 │   │   ├── Startup.blend         # Master 3D anatomical scene file (292.6 MB, via Git LFS)
@@ -158,15 +158,26 @@ npm run dev
 
 Then navigate to `http://localhost:5173` in any modern web browser.
 Features include:
-- **Level 1 Body Region Filtering**: All Body, Head, Trunk, Upper Limbs, Lower Limbs
-- **Level 2 Macro System Filtering**: Skeletal, Muscular, Cardiovascular, Nervous, Respiratory, Digestive, Urogenital, Endocrine, Lymphatic
-- **PBR Surgical Lighting & Realistic Textures**: Subsurface scatter simulation, bone translucency, and organ shaders
-- **Clinical Inspection Drawer**: High-detail physiological descriptions, clinical significance, and component breakdown
-- **Trilingual Nomenclature**: English, Latin (*Terminologia Anatomica*), and Hindi (देवनागरी)
-- **Interactive Tools**: Exploded view mode, anatomical layer transparency, isolate/hide controls, and multi-angle camera presets (Front, Back, Left, Right, Top)
+- 3D body with a translucent outer shell, organ-system buttons, region filter and front/back/side/top views
+- Tap or search an organ (English, Latin or Hindi) to frame it, then isolate or hide it
+- Leader-line labels on wide screens; bottom drawer and fold-away controls on phones
+- All files are served locally; no outside lighting or decoder downloads
+
+Limits: educational male reference anatomy only, not for diagnosis. Organ descriptions are not written or reviewed yet. Hindi terms need clinician review. Lungs, thyroid gland and spinal cord come from Z-Anatomy and are placed approximately (about 1 cm). Muscles are partial.
+
+Rebuilding the model files (only needed when meshes change), from the repository root:
+
+```bash
+git lfs pull --include="templates/Z-Anatomy/Startup.blend"
+pip install -r requirements.txt bpy
+python viewer/scripts/export_zanatomy.py   # lungs, thyroid, spinal cord
+python viewer/scripts/build_models.py
+cd viewer && npm run models:compress
+```
+
+`viewer/public/anatomy/zanatomy.glb` is adapted from Z-Anatomy and is licensed CC BY-SA 4.0.
 
 ---
-
 
 ## 📜 Licensing & Attributions
 

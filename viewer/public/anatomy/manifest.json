@@ -1,0 +1,3201 @@
+[
+ {
+  "id": "skin",
+  "name": "Skin",
+  "hindi": "त्वचा",
+  "latin": "Cutis",
+  "system": "Skin",
+  "region": "All",
+  "color": "#7fd4ff",
+  "note": null,
+  "center": [
+   -0.0007,
+   -0.0384,
+   0.0008
+  ],
+  "size": [
+   0.667,
+   1.7196,
+   0.2921
+  ],
+  "sourceFiles": [
+   "FJ2810"
+  ],
+  "conceptIds": [
+   "FMA7163"
+  ],
+  "spot": [
+   0.0005,
+   -0.0698,
+   0.014
+  ]
+ },
+ {
+  "id": "skull",
+  "name": "Skull",
+  "hindi": "खोपड़ी",
+  "latin": "Cranium",
+  "system": "Skeletal",
+  "region": "Head",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   -0.0008,
+   0.7301,
+   -0.0135
+  ],
+  "size": [
+   0.1511,
+   0.1723,
+   0.2089
+  ],
+  "sourceFiles": [
+   "FJ3199",
+   "FJ3200",
+   "FJ3269",
+   "FJ3272",
+   "FJ3274",
+   "FJ3281",
+   "FJ3287",
+   "FJ3309",
+   "FJ3375",
+   "FJ3378",
+   "FJ3380",
+   "FJ3386",
+   "FJ3392",
+   "FJ3394"
+  ],
+  "conceptIds": [
+   "FMA52734",
+   "FMA52735",
+   "FMA52736",
+   "FMA52738",
+   "FMA52739",
+   "FMA52740",
+   "FMA52788",
+   "FMA52789",
+   "FMA52892",
+   "FMA52893",
+   "FMA53647",
+   "FMA53648",
+   "FMA53649",
+   "FMA53650"
+  ],
+  "spot": [
+   0.0002,
+   0.7097,
+   -0.0042
+  ]
+ },
+ {
+  "id": "mandible",
+  "name": "Mandible",
+  "hindi": "निचला जबड़ा",
+  "latin": "Mandibula",
+  "system": "Skeletal",
+  "region": "Head",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   -0.0006,
+   0.6439,
+   0.0318
+  ],
+  "size": [
+   0.1064,
+   0.0845,
+   0.084
+  ],
+  "sourceFiles": [
+   "FJ3289"
+  ],
+  "conceptIds": [
+   "FMA52748"
+  ],
+  "spot": [
+   0.0215,
+   0.6331,
+   0.0344
+  ]
+ },
+ {
+  "id": "cervical_spine",
+  "name": "Cervical spine",
+  "hindi": "ग्रीवा कशेरुका",
+  "latin": "Vertebrae cervicales",
+  "system": "Skeletal",
+  "region": "Trunk",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   -0.0006,
+   0.6031,
+   -0.0435
+  ],
+  "size": [
+   0.0816,
+   0.1167,
+   0.0704
+  ],
+  "sourceFiles": [
+   "FJ3161",
+   "FJ3164",
+   "FJ3167",
+   "FJ3170",
+   "FJ3172",
+   "FJ3176",
+   "FJ3177"
+  ],
+  "conceptIds": [
+   "FMA12519",
+   "FMA12520",
+   "FMA12521",
+   "FMA12522",
+   "FMA12523",
+   "FMA12524",
+   "FMA12525"
+  ],
+  "spot": [
+   -0.001,
+   0.6019,
+   -0.0442
+  ]
+ },
+ {
+  "id": "thoracic_spine",
+  "name": "Thoracic spine",
+  "hindi": "वक्ष कशेरुका",
+  "latin": "Vertebrae thoracicae",
+  "system": "Skeletal",
+  "region": "Trunk",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   -0.0005,
+   0.3933,
+   -0.0493
+  ],
+  "size": [
+   0.0737,
+   0.3269,
+   0.1014
+  ],
+  "sourceFiles": [
+   "FJ3154",
+   "FJ3155",
+   "FJ3156",
+   "FJ3158",
+   "FJ3160",
+   "FJ3163",
+   "FJ3166",
+   "FJ3169",
+   "FJ3171",
+   "FJ3173",
+   "FJ3174",
+   "FJ3175"
+  ],
+  "conceptIds": [
+   "FMA10014",
+   "FMA10037",
+   "FMA10059",
+   "FMA10081",
+   "FMA9165",
+   "FMA9187",
+   "FMA9209",
+   "FMA9248",
+   "FMA9922",
+   "FMA9945",
+   "FMA9968",
+   "FMA9991"
+  ],
+  "spot": [
+   0.0045,
+   0.3898,
+   -0.0505
+  ]
+ },
+ {
+  "id": "lumbar_spine",
+  "name": "Lumbar spine",
+  "hindi": "कटि कशेरुका",
+  "latin": "Vertebrae lumbales",
+  "system": "Skeletal",
+  "region": "Trunk",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   -0.0007,
+   0.1682,
+   -0.0332
+  ],
+  "size": [
+   0.1006,
+   0.1674,
+   0.097
+  ],
+  "sourceFiles": [
+   "FJ3157",
+   "FJ3159",
+   "FJ3162",
+   "FJ3165",
+   "FJ3168"
+  ],
+  "conceptIds": [
+   "FMA13072",
+   "FMA13073",
+   "FMA13074",
+   "FMA13075",
+   "FMA13076"
+  ],
+  "spot": [
+   0.0007,
+   0.1695,
+   -0.0371
+  ]
+ },
+ {
+  "id": "discs",
+  "name": "Intervertebral discs",
+  "hindi": "अंतराकशेरुकी चक्रिका",
+  "latin": "Disci intervertebrales",
+  "system": "Skeletal",
+  "region": "Trunk",
+  "color": "#9fc3d1",
+  "note": null,
+  "center": [
+   -0.0007,
+   0.3529,
+   -0.0268
+  ],
+  "size": [
+   0.0492,
+   0.5561,
+   0.0855
+  ],
+  "sourceFiles": [
+   "FJ3202",
+   "FJ3203",
+   "FJ3204",
+   "FJ3205",
+   "FJ3206",
+   "FJ3207",
+   "FJ3208",
+   "FJ3209",
+   "FJ3210",
+   "FJ3211",
+   "FJ3212",
+   "FJ3213",
+   "FJ3214",
+   "FJ3215",
+   "FJ3216",
+   "FJ3217",
+   "FJ3218",
+   "FJ3219",
+   "FJ3220",
+   "FJ3221",
+   "FJ3222",
+   "FJ3223",
+   "FJ3224"
+  ],
+  "conceptIds": [
+   "FMA10446",
+   "FMA10458",
+   "FMA13495",
+   "FMA13500",
+   "FMA13501",
+   "FMA13502",
+   "FMA13503",
+   "FMA13504",
+   "FMA13505",
+   "FMA13506",
+   "FMA13507",
+   "FMA13508",
+   "FMA13896",
+   "FMA13897",
+   "FMA13898",
+   "FMA13899",
+   "FMA13900",
+   "FMA16033",
+   "FMA16034",
+   "FMA16035",
+   "FMA16036",
+   "FMA16037",
+   "FMA25058"
+  ],
+  "spot": [
+   -0.0,
+   0.3607,
+   -0.026
+  ]
+ },
+ {
+  "id": "sacrum",
+  "name": "Sacrum",
+  "hindi": "त्रिक अस्थि",
+  "latin": "Os sacrum",
+  "system": "Skeletal",
+  "region": "Trunk",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   -0.0007,
+   0.035,
+   -0.0629
+  ],
+  "size": [
+   0.1178,
+   0.1444,
+   0.0887
+  ],
+  "sourceFiles": [
+   "FJ3393"
+  ],
+  "conceptIds": [
+   "FMA16202"
+  ],
+  "spot": [
+   0.0002,
+   0.0462,
+   -0.0724
+  ]
+ },
+ {
+  "id": "ribs",
+  "name": "Ribs",
+  "hindi": "पसलियाँ",
+  "latin": "Costae",
+  "system": "Skeletal",
+  "region": "Trunk",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   -0.0007,
+   0.3693,
+   0.0006
+  ],
+  "size": [
+   0.2729,
+   0.3625,
+   0.1941
+  ],
+  "sourceFiles": [
+   "FJ3225",
+   "FJ3226",
+   "FJ3227",
+   "FJ3228",
+   "FJ3229",
+   "FJ3230",
+   "FJ3231",
+   "FJ3232",
+   "FJ3233",
+   "FJ3234",
+   "FJ3235",
+   "FJ3236",
+   "FJ3330",
+   "FJ3331",
+   "FJ3332",
+   "FJ3334",
+   "FJ3336",
+   "FJ3338",
+   "FJ3340",
+   "FJ3342",
+   "FJ3344",
+   "FJ3346",
+   "FJ3347",
+   "FJ3348"
+  ],
+  "conceptIds": [
+   "FMA7857",
+   "FMA7882",
+   "FMA7909",
+   "FMA7957",
+   "FMA7987",
+   "FMA8012",
+   "FMA8039",
+   "FMA8066",
+   "FMA8093",
+   "FMA8148",
+   "FMA8175",
+   "FMA8202",
+   "FMA8229",
+   "FMA8256",
+   "FMA8283",
+   "FMA8310",
+   "FMA8364",
+   "FMA8391",
+   "FMA8445",
+   "FMA8472",
+   "FMA8531",
+   "FMA8532",
+   "FMA8533",
+   "FMA8534"
+  ],
+  "spot": [
+   -0.019,
+   0.3598,
+   -0.0499
+  ]
+ },
+ {
+  "id": "costal_cartilage",
+  "name": "Costal cartilages",
+  "hindi": "पर्शुका उपास्थि",
+  "latin": "Cartilagines costales",
+  "system": "Skeletal",
+  "region": "Trunk",
+  "color": "#b9d6de",
+  "note": null,
+  "center": [
+   -0.0007,
+   0.3914,
+   0.0677
+  ],
+  "size": [
+   0.2184,
+   0.2177,
+   0.091
+  ],
+  "sourceFiles": [
+   "FJ3239",
+   "FJ3242",
+   "FJ3245",
+   "FJ3248",
+   "FJ3251",
+   "FJ3254",
+   "FJ3255",
+   "FJ3333",
+   "FJ3335",
+   "FJ3337",
+   "FJ3339",
+   "FJ3341",
+   "FJ3343",
+   "FJ3345"
+  ],
+  "conceptIds": [
+   "FMA7875",
+   "FMA7886",
+   "FMA7913",
+   "FMA7976",
+   "FMA8005",
+   "FMA8031",
+   "FMA8058",
+   "FMA8070",
+   "FMA8112",
+   "FMA8167",
+   "FMA8194",
+   "FMA8221",
+   "FMA8248",
+   "FMA8275"
+  ],
+  "spot": [
+   -0.0167,
+   0.4044,
+   0.089
+  ]
+ },
+ {
+  "id": "sternum",
+  "name": "Sternum",
+  "hindi": "उरोस्थि",
+  "latin": "Sternum",
+  "system": "Skeletal",
+  "region": "Trunk",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   0.0,
+   0.4246,
+   0.0723
+  ],
+  "size": [
+   0.0548,
+   0.1612,
+   0.0829
+  ],
+  "sourceFiles": [
+   "FJ3153",
+   "FJ3178",
+   "FJ3290"
+  ],
+  "conceptIds": [
+   "FMA7486",
+   "FMA7487",
+   "FMA7488"
+  ],
+  "spot": [
+   0.0004,
+   0.4255,
+   0.0778
+  ]
+ },
+ {
+  "id": "hip_l",
+  "name": "Left hip bone",
+  "hindi": "बायाँ कूल्हे की हड्डी",
+  "latin": "Os coxae (sinister)",
+  "system": "Skeletal",
+  "region": "Trunk",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   0.0738,
+   0.035,
+   -0.0298
+  ],
+  "size": [
+   0.142,
+   0.2061,
+   0.1378
+  ],
+  "sourceFiles": [
+   "FJ3288"
+  ],
+  "conceptIds": [
+   "FMA16587"
+  ],
+  "spot": [
+   0.0641,
+   0.0311,
+   -0.0251
+  ]
+ },
+ {
+  "id": "clavicle_l",
+  "name": "Left clavicle",
+  "hindi": "बायाँ हंसली",
+  "latin": "Clavicula (sinister)",
+  "system": "Skeletal",
+  "region": "Upper Limbs",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   0.0762,
+   0.5119,
+   0.0007
+  ],
+  "size": [
+   0.1356,
+   0.0467,
+   0.0927
+  ],
+  "sourceFiles": [
+   "FJ3237"
+  ],
+  "conceptIds": [
+   "FMA13323"
+  ],
+  "spot": [
+   0.0776,
+   0.5151,
+   0.0015
+  ]
+ },
+ {
+  "id": "scapula_l",
+  "name": "Left scapula",
+  "hindi": "बायाँ स्कंधास्थि",
+  "latin": "Scapula (sinister)",
+  "system": "Skeletal",
+  "region": "Upper Limbs",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   0.1117,
+   0.4469,
+   -0.0512
+  ],
+  "size": [
+   0.1094,
+   0.166,
+   0.108
+  ],
+  "sourceFiles": [
+   "FJ3279"
+  ],
+  "conceptIds": [
+   "FMA13396"
+  ],
+  "spot": [
+   0.12,
+   0.4474,
+   -0.0556
+  ]
+ },
+ {
+  "id": "humerus_l",
+  "name": "Left humerus",
+  "hindi": "बायाँ प्रगंडास्थि",
+  "latin": "Humerus (sinister)",
+  "system": "Skeletal",
+  "region": "Upper Limbs",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   0.1904,
+   0.3629,
+   -0.0244
+  ],
+  "size": [
+   0.1007,
+   0.3073,
+   0.0492
+  ],
+  "sourceFiles": [
+   "FJ3262"
+  ],
+  "conceptIds": [
+   "FMA23131"
+  ],
+  "spot": [
+   0.1888,
+   0.3662,
+   -0.0247
+  ]
+ },
+ {
+  "id": "radius_l",
+  "name": "Left radius",
+  "hindi": "बायाँ बहिःप्रकोष्ठास्थि",
+  "latin": "Radius (sinister)",
+  "system": "Skeletal",
+  "region": "Upper Limbs",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   0.2495,
+   0.1006,
+   -0.0056
+  ],
+  "size": [
+   0.0593,
+   0.2288,
+   0.0658
+  ],
+  "sourceFiles": [
+   "FJ3277"
+  ],
+  "conceptIds": [
+   "FMA23465"
+  ],
+  "spot": [
+   0.2561,
+   0.097,
+   -0.0087
+  ]
+ },
+ {
+  "id": "ulna_l",
+  "name": "Left ulna",
+  "hindi": "बायाँ अंतःप्रकोष्ठास्थि",
+  "latin": "Ulna (sinister)",
+  "system": "Skeletal",
+  "region": "Upper Limbs",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   0.222,
+   0.1087,
+   -0.0161
+  ],
+  "size": [
+   0.0502,
+   0.2475,
+   0.0787
+  ],
+  "sourceFiles": [
+   "FJ3286"
+  ],
+  "conceptIds": [
+   "FMA23468"
+  ],
+  "spot": [
+   0.2192,
+   0.1061,
+   -0.0151
+  ]
+ },
+ {
+  "id": "femur_l",
+  "name": "Left femur",
+  "hindi": "बायाँ ऊर्वस्थि",
+  "latin": "Femur (sinister)",
+  "system": "Skeletal",
+  "region": "Lower Limbs",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   0.0911,
+   -0.2189,
+   -0.0191
+  ],
+  "size": [
+   0.1183,
+   0.4662,
+   0.0628
+  ],
+  "sourceFiles": [
+   "FJ3259"
+  ],
+  "conceptIds": [
+   "FMA24475"
+  ],
+  "spot": [
+   0.0948,
+   -0.2204,
+   -0.0191
+  ]
+ },
+ {
+  "id": "patella_l",
+  "name": "Left patella",
+  "hindi": "बायाँ घुटने की चक्की",
+  "latin": "Patella (sinister)",
+  "system": "Skeletal",
+  "region": "Lower Limbs",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   0.0814,
+   -0.4389,
+   0.0118
+  ],
+  "size": [
+   0.0416,
+   0.0393,
+   0.0219
+  ],
+  "sourceFiles": [
+   "FJ3275"
+  ],
+  "conceptIds": [
+   "FMA24487"
+  ],
+  "spot": [
+   0.083,
+   -0.4348,
+   0.0087
+  ]
+ },
+ {
+  "id": "tibia_l",
+  "name": "Left tibia",
+  "hindi": "बायाँ अंतर्जंघिका",
+  "latin": "Tibia (sinister)",
+  "system": "Skeletal",
+  "region": "Lower Limbs",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   0.0722,
+   -0.6361,
+   -0.0168
+  ],
+  "size": [
+   0.0744,
+   0.38,
+   0.0625
+  ],
+  "sourceFiles": [
+   "FJ3282"
+  ],
+  "conceptIds": [
+   "FMA24478"
+  ],
+  "spot": [
+   0.0744,
+   -0.6361,
+   -0.0201
+  ]
+ },
+ {
+  "id": "fibula_l",
+  "name": "Left fibula",
+  "hindi": "बायाँ बहिर्जंघिका",
+  "latin": "Fibula (sinister)",
+  "system": "Skeletal",
+  "region": "Lower Limbs",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   0.1023,
+   -0.653,
+   -0.0367
+  ],
+  "size": [
+   0.0356,
+   0.3843,
+   0.0296
+  ],
+  "sourceFiles": [
+   "FJ3260"
+  ],
+  "conceptIds": [
+   "FMA24481"
+  ],
+  "spot": [
+   0.1065,
+   -0.6516,
+   -0.0375
+  ]
+ },
+ {
+  "id": "hand_l",
+  "name": "Left hand bones",
+  "hindi": "बायाँ हाथ की हड्डियाँ",
+  "latin": "Ossa manus",
+  "system": "Skeletal",
+  "region": "Upper Limbs",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   0.2714,
+   -0.0875,
+   0.0528
+  ],
+  "size": [
+   0.105,
+   0.1583,
+   0.0845
+  ],
+  "sourceFiles": [
+   "FJ3240",
+   "FJ3243",
+   "FJ3246",
+   "FJ3249",
+   "FJ3252",
+   "FJ3257",
+   "FJ3261",
+   "FJ3268",
+   "FJ3276",
+   "FJ3278",
+   "FJ3283",
+   "FJ3284",
+   "FJ3285",
+   "FJ3183",
+   "FJ3184",
+   "FJ3186",
+   "FJ3187",
+   "FJ3188",
+   "FJ3291",
+   "FJ3296",
+   "FJ3297",
+   "FJ3299",
+   "FJ3313",
+   "FJ3314",
+   "FJ3316",
+   "FJ3317",
+   "FJ3318"
+  ],
+  "conceptIds": [
+   "FMA23938",
+   "FMA23940",
+   "FMA23942",
+   "FMA23944",
+   "FMA23951",
+   "FMA23953",
+   "FMA23955",
+   "FMA23957",
+   "FMA23959",
+   "FMA24436",
+   "FMA24438",
+   "FMA24440",
+   "FMA24442",
+   "FMA24444",
+   "FMA24445",
+   "FMA24447",
+   "FMA24449",
+   "FMA24465",
+   "FMA24467",
+   "FMA24469",
+   "FMA24471",
+   "FMA24473",
+   "FMA65470",
+   "FMA66791",
+   "FMA71908",
+   "FMA71915",
+   "FMA71916"
+  ],
+  "spot": [
+   0.2712,
+   -0.0878,
+   0.0412
+  ]
+ },
+ {
+  "id": "foot_l",
+  "name": "Left foot bones",
+  "hindi": "बायाँ पैर की हड्डियाँ",
+  "latin": "Ossa pedis",
+  "system": "Skeletal",
+  "region": "Lower Limbs",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   0.1072,
+   -0.8537,
+   0.0301
+  ],
+  "size": [
+   0.1243,
+   0.0736,
+   0.2117
+  ],
+  "sourceFiles": [
+   "FJ3241",
+   "FJ3244",
+   "FJ3247",
+   "FJ3250",
+   "FJ3253",
+   "FJ3256",
+   "FJ3258",
+   "FJ3264",
+   "FJ3267",
+   "FJ3271",
+   "FJ3280",
+   "FJ3307",
+   "FJ3179",
+   "FJ3180",
+   "FJ3181",
+   "FJ3182",
+   "FJ3185",
+   "FJ3293",
+   "FJ3294",
+   "FJ3295",
+   "FJ3298",
+   "FJ3311",
+   "FJ3312",
+   "FJ3315",
+   "FJ3328",
+   "FJ3329"
+  ],
+  "conceptIds": [
+   "FMA230988",
+   "FMA24483",
+   "FMA24498",
+   "FMA24501",
+   "FMA24508",
+   "FMA24510",
+   "FMA24512",
+   "FMA24514",
+   "FMA24516",
+   "FMA24522",
+   "FMA24524",
+   "FMA24526",
+   "FMA24529",
+   "FMA32635",
+   "FMA32637",
+   "FMA32639",
+   "FMA32641",
+   "FMA32643",
+   "FMA32645",
+   "FMA32647",
+   "FMA32651",
+   "FMA32653",
+   "FMA32655",
+   "FMA32657",
+   "FMA32659",
+   "FMA43254"
+  ],
+  "spot": [
+   0.1047,
+   -0.8558,
+   0.0319
+  ]
+ },
+ {
+  "id": "hip_r",
+  "name": "Right hip bone",
+  "hindi": "दायाँ कूल्हे की हड्डी",
+  "latin": "Os coxae (dexter)",
+  "system": "Skeletal",
+  "region": "Trunk",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   -0.0738,
+   0.035,
+   -0.0299
+  ],
+  "size": [
+   0.1421,
+   0.2057,
+   0.1379
+  ],
+  "sourceFiles": [
+   "FJ3152"
+  ],
+  "conceptIds": [
+   "FMA16586"
+  ],
+  "spot": [
+   -0.0641,
+   0.0322,
+   -0.0292
+  ]
+ },
+ {
+  "id": "clavicle_r",
+  "name": "Right clavicle",
+  "hindi": "दायाँ हंसली",
+  "latin": "Clavicula (dexter)",
+  "system": "Skeletal",
+  "region": "Upper Limbs",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   -0.0775,
+   0.512,
+   0.0007
+  ],
+  "size": [
+   0.1356,
+   0.0468,
+   0.0925
+  ],
+  "sourceFiles": [
+   "FJ3362"
+  ],
+  "conceptIds": [
+   "FMA13322"
+  ],
+  "spot": [
+   -0.0785,
+   0.5159,
+   0.0007
+  ]
+ },
+ {
+  "id": "scapula_r",
+  "name": "Right scapula",
+  "hindi": "दायाँ स्कंधास्थि",
+  "latin": "Scapula (dexter)",
+  "system": "Skeletal",
+  "region": "Upper Limbs",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   -0.1117,
+   0.4469,
+   -0.0511
+  ],
+  "size": [
+   0.1093,
+   0.166,
+   0.108
+  ],
+  "sourceFiles": [
+   "FJ3384"
+  ],
+  "conceptIds": [
+   "FMA13395"
+  ],
+  "spot": [
+   -0.12,
+   0.4482,
+   -0.0554
+  ]
+ },
+ {
+  "id": "humerus_r",
+  "name": "Right humerus",
+  "hindi": "दायाँ प्रगंडास्थि",
+  "latin": "Humerus (dexter)",
+  "system": "Skeletal",
+  "region": "Upper Limbs",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   -0.1905,
+   0.3629,
+   -0.0244
+  ],
+  "size": [
+   0.1008,
+   0.3073,
+   0.0492
+  ],
+  "sourceFiles": [
+   "FJ3368"
+  ],
+  "conceptIds": [
+   "FMA23130"
+  ],
+  "spot": [
+   -0.1901,
+   0.3654,
+   -0.0241
+  ]
+ },
+ {
+  "id": "radius_r",
+  "name": "Right radius",
+  "hindi": "दायाँ बहिःप्रकोष्ठास्थि",
+  "latin": "Radius (dexter)",
+  "system": "Skeletal",
+  "region": "Upper Limbs",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   -0.2497,
+   0.1004,
+   -0.006
+  ],
+  "size": [
+   0.0597,
+   0.2292,
+   0.0658
+  ],
+  "sourceFiles": [
+   "FJ3349"
+  ],
+  "conceptIds": [
+   "FMA23464"
+  ],
+  "spot": [
+   -0.2546,
+   0.0981,
+   -0.0076
+  ]
+ },
+ {
+  "id": "ulna_r",
+  "name": "Right ulna",
+  "hindi": "दायाँ अंतःप्रकोष्ठास्थि",
+  "latin": "Ulna (dexter)",
+  "system": "Skeletal",
+  "region": "Upper Limbs",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   -0.222,
+   0.1088,
+   -0.0159
+  ],
+  "size": [
+   0.0503,
+   0.2473,
+   0.0787
+  ],
+  "sourceFiles": [
+   "FJ3391"
+  ],
+  "conceptIds": [
+   "FMA23467"
+  ],
+  "spot": [
+   -0.2231,
+   0.1058,
+   -0.0109
+  ]
+ },
+ {
+  "id": "femur_r",
+  "name": "Right femur",
+  "hindi": "दायाँ ऊर्वस्थि",
+  "latin": "Femur (dexter)",
+  "system": "Skeletal",
+  "region": "Lower Limbs",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   -0.091,
+   -0.2188,
+   -0.0191
+  ],
+  "size": [
+   0.1182,
+   0.4661,
+   0.0627
+  ],
+  "sourceFiles": [
+   "FJ3365"
+  ],
+  "conceptIds": [
+   "FMA24474"
+  ],
+  "spot": [
+   -0.0939,
+   -0.2224,
+   -0.0186
+  ]
+ },
+ {
+  "id": "patella_r",
+  "name": "Right patella",
+  "hindi": "दायाँ घुटने की चक्की",
+  "latin": "Patella (dexter)",
+  "system": "Skeletal",
+  "region": "Lower Limbs",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   -0.0815,
+   -0.4389,
+   0.0119
+  ],
+  "size": [
+   0.0417,
+   0.0393,
+   0.0217
+  ],
+  "sourceFiles": [
+   "FJ3381"
+  ],
+  "conceptIds": [
+   "FMA24486"
+  ],
+  "spot": [
+   -0.0861,
+   -0.4389,
+   0.0091
+  ]
+ },
+ {
+  "id": "tibia_r",
+  "name": "Right tibia",
+  "hindi": "दायाँ अंतर्जंघिका",
+  "latin": "Tibia (dexter)",
+  "system": "Skeletal",
+  "region": "Lower Limbs",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   -0.0723,
+   -0.6361,
+   -0.0165
+  ],
+  "size": [
+   0.0741,
+   0.38,
+   0.0628
+  ],
+  "sourceFiles": [
+   "FJ3387"
+  ],
+  "conceptIds": [
+   "FMA24477"
+  ],
+  "spot": [
+   -0.0698,
+   -0.6308,
+   -0.0173
+  ]
+ },
+ {
+  "id": "fibula_r",
+  "name": "Right fibula",
+  "hindi": "दायाँ बहिर्जंघिका",
+  "latin": "Fibula (dexter)",
+  "system": "Skeletal",
+  "region": "Lower Limbs",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   -0.1023,
+   -0.6531,
+   -0.0367
+  ],
+  "size": [
+   0.0358,
+   0.3844,
+   0.0297
+  ],
+  "sourceFiles": [
+   "FJ3366"
+  ],
+  "conceptIds": [
+   "FMA24480"
+  ],
+  "spot": [
+   -0.1032,
+   -0.6545,
+   -0.0336
+  ]
+ },
+ {
+  "id": "hand_r",
+  "name": "Right hand bones",
+  "hindi": "दायाँ हाथ की हड्डियाँ",
+  "latin": "Ossa manus",
+  "system": "Skeletal",
+  "region": "Upper Limbs",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   -0.2714,
+   -0.0876,
+   0.053
+  ],
+  "size": [
+   0.105,
+   0.1587,
+   0.0849
+  ],
+  "sourceFiles": [
+   "FJ3350",
+   "FJ3352",
+   "FJ3354",
+   "FJ3356",
+   "FJ3358",
+   "FJ3361",
+   "FJ3367",
+   "FJ3374",
+   "FJ3382",
+   "FJ3383",
+   "FJ3388",
+   "FJ3389",
+   "FJ3390",
+   "FJ3193",
+   "FJ3194",
+   "FJ3196",
+   "FJ3197",
+   "FJ3198",
+   "FJ3292",
+   "FJ3303",
+   "FJ3304",
+   "FJ3306",
+   "FJ3322",
+   "FJ3323",
+   "FJ3325",
+   "FJ3326",
+   "FJ3327"
+  ],
+  "conceptIds": [
+   "FMA23725",
+   "FMA24435",
+   "FMA24437",
+   "FMA24439",
+   "FMA24441",
+   "FMA24443",
+   "FMA24446",
+   "FMA24448",
+   "FMA24450",
+   "FMA24451",
+   "FMA24452",
+   "FMA24453",
+   "FMA24454",
+   "FMA24455",
+   "FMA24456",
+   "FMA24457",
+   "FMA24458",
+   "FMA24459",
+   "FMA24460",
+   "FMA24461",
+   "FMA24462",
+   "FMA24463",
+   "FMA24464",
+   "FMA24466",
+   "FMA24468",
+   "FMA24470",
+   "FMA24472"
+  ],
+  "spot": [
+   -0.2702,
+   -0.0891,
+   0.0417
+  ]
+ },
+ {
+  "id": "foot_r",
+  "name": "Right foot bones",
+  "hindi": "दायाँ पैर की हड्डियाँ",
+  "latin": "Ossa pedis",
+  "system": "Skeletal",
+  "region": "Lower Limbs",
+  "color": "#dfe8ee",
+  "note": null,
+  "center": [
+   -0.1071,
+   -0.8536,
+   0.03
+  ],
+  "size": [
+   0.1245,
+   0.0735,
+   0.212
+  ],
+  "sourceFiles": [
+   "FJ3308",
+   "FJ3351",
+   "FJ3353",
+   "FJ3355",
+   "FJ3357",
+   "FJ3359",
+   "FJ3360",
+   "FJ3364",
+   "FJ3370",
+   "FJ3373",
+   "FJ3377",
+   "FJ3385",
+   "FJ3189",
+   "FJ3190",
+   "FJ3191",
+   "FJ3192",
+   "FJ3195",
+   "FJ3300",
+   "FJ3301",
+   "FJ3302",
+   "FJ3305",
+   "FJ3310",
+   "FJ3319",
+   "FJ3320",
+   "FJ3321",
+   "FJ3324"
+  ],
+  "conceptIds": [
+   "FMA230986",
+   "FMA24482",
+   "FMA24497",
+   "FMA24500",
+   "FMA24507",
+   "FMA24509",
+   "FMA24511",
+   "FMA24513",
+   "FMA24515",
+   "FMA24521",
+   "FMA24523",
+   "FMA24525",
+   "FMA24528",
+   "FMA32634",
+   "FMA32636",
+   "FMA32638",
+   "FMA32640",
+   "FMA32642",
+   "FMA32644",
+   "FMA32646",
+   "FMA32650",
+   "FMA32652",
+   "FMA32654",
+   "FMA32656",
+   "FMA32658",
+   "FMA43253"
+  ],
+  "spot": [
+   -0.1052,
+   -0.8538,
+   0.031
+  ]
+ },
+ {
+  "id": "infraspinatus_r",
+  "name": "Right Infraspinatus Muscle",
+  "hindi": "दक्षिण अधःकंटकी पेशी",
+  "latin": "Musculus infraspinatus dexter",
+  "system": "Muscular",
+  "region": "Upper Limbs",
+  "color": "#b8454f",
+  "note": null,
+  "center": [
+   -0.1247,
+   0.4488,
+   -0.0633
+  ],
+  "size": [
+   0.1288,
+   0.1244,
+   0.0808
+  ],
+  "sourceFiles": [
+   "FJ1500"
+  ],
+  "conceptIds": [
+   "FMA32547"
+  ],
+  "spot": [
+   -0.1261,
+   0.4521,
+   -0.0715
+  ]
+ },
+ {
+  "id": "infraspinatus_l",
+  "name": "Left Infraspinatus Muscle",
+  "hindi": "वाम अधःकंटकी पेशी",
+  "latin": "Musculus infraspinatus sinister",
+  "system": "Muscular",
+  "region": "Upper Limbs",
+  "color": "#b8454f",
+  "note": null,
+  "center": [
+   0.1247,
+   0.4488,
+   -0.0633
+  ],
+  "size": [
+   0.1288,
+   0.1244,
+   0.0808
+  ],
+  "sourceFiles": [
+   "FJ1500M"
+  ],
+  "conceptIds": [
+   "FMA32548"
+  ],
+  "spot": [
+   0.1261,
+   0.4521,
+   -0.0715
+  ]
+ },
+ {
+  "id": "vastus_lat_r",
+  "name": "Right Vastus Lateralis Muscle",
+  "hindi": "दक्षिण पार्श्व विस्तीर्ण पेशी",
+  "latin": "Musculus vastus lateralis dexter",
+  "system": "Muscular",
+  "region": "Lower Limbs",
+  "color": "#b8454f",
+  "note": null,
+  "center": [
+   -0.1218,
+   -0.267,
+   -0.0027
+  ],
+  "size": [
+   0.0756,
+   0.4702,
+   0.0795
+  ],
+  "sourceFiles": [
+   "FJ1442"
+  ],
+  "conceptIds": [
+   "FMA38930"
+  ],
+  "spot": [
+   -0.1202,
+   -0.268,
+   -0.005
+  ]
+ },
+ {
+  "id": "vastus_lat_l",
+  "name": "Left Vastus Lateralis Muscle",
+  "hindi": "वाम पार्श्व विस्तीर्ण पेशी",
+  "latin": "Musculus vastus lateralis sinister",
+  "system": "Muscular",
+  "region": "Lower Limbs",
+  "color": "#b8454f",
+  "note": null,
+  "center": [
+   0.1218,
+   -0.267,
+   -0.0027
+  ],
+  "size": [
+   0.0756,
+   0.4702,
+   0.0795
+  ],
+  "sourceFiles": [
+   "FJ1442M"
+  ],
+  "conceptIds": [
+   "FMA38931"
+  ],
+  "spot": [
+   0.1202,
+   -0.268,
+   -0.005
+  ]
+ },
+ {
+  "id": "adductor_mag_r",
+  "name": "Right Adductor Magnus Muscle",
+  "hindi": "दक्षिण महाप्रवर्तक पेशी",
+  "latin": "Musculus adductor magnus dexter",
+  "system": "Muscular",
+  "region": "Lower Limbs",
+  "color": "#b8454f",
+  "note": null,
+  "center": [
+   -0.0629,
+   -0.2414,
+   -0.0163
+  ],
+  "size": [
+   0.0985,
+   0.3974,
+   0.0586
+  ],
+  "sourceFiles": [
+   "FJ1403"
+  ],
+  "conceptIds": [
+   "FMA22459"
+  ],
+  "spot": [
+   -0.0681,
+   -0.2391,
+   -0.0308
+  ]
+ },
+ {
+  "id": "adductor_mag_l",
+  "name": "Left Adductor Magnus Muscle",
+  "hindi": "वाम महाप्रवर्तक पेशी",
+  "latin": "Musculus adductor magnus sinister",
+  "system": "Muscular",
+  "region": "Lower Limbs",
+  "color": "#b8454f",
+  "note": null,
+  "center": [
+   0.0629,
+   -0.2414,
+   -0.0163
+  ],
+  "size": [
+   0.0985,
+   0.3974,
+   0.0586
+  ],
+  "sourceFiles": [
+   "FJ1403M"
+  ],
+  "conceptIds": [
+   "FMA22460"
+  ],
+  "spot": [
+   0.0681,
+   -0.2391,
+   -0.0308
+  ]
+ },
+ {
+  "id": "biceps_fem_r",
+  "name": "Right Biceps Femoris (Long Head)",
+  "hindi": "दक्षिण द्विषिर ऊरु पेशी",
+  "latin": "Musculus biceps femoris dexter",
+  "system": "Muscular",
+  "region": "Lower Limbs",
+  "color": "#b8454f",
+  "note": null,
+  "center": [
+   -0.0877,
+   -0.2737,
+   -0.0548
+  ],
+  "size": [
+   0.0779,
+   0.4368,
+   0.0539
+  ],
+  "sourceFiles": [
+   "FJ1395"
+  ],
+  "conceptIds": [
+   "FMA45888"
+  ],
+  "spot": [
+   -0.0964,
+   -0.2742,
+   -0.0374
+  ]
+ },
+ {
+  "id": "biceps_fem_l",
+  "name": "Left Biceps Femoris (Long Head)",
+  "hindi": "वाम द्विषिर ऊरु पेशी",
+  "latin": "Musculus biceps femoris sinister",
+  "system": "Muscular",
+  "region": "Lower Limbs",
+  "color": "#b8454f",
+  "note": null,
+  "center": [
+   0.0877,
+   -0.2737,
+   -0.0548
+  ],
+  "size": [
+   0.0779,
+   0.4368,
+   0.0539
+  ],
+  "sourceFiles": [
+   "FJ1395M"
+  ],
+  "conceptIds": [
+   "FMA45889"
+  ],
+  "spot": [
+   0.0964,
+   -0.2742,
+   -0.0374
+  ]
+ },
+ {
+  "id": "heart",
+  "name": "Heart",
+  "hindi": "हृदय",
+  "latin": "Cor",
+  "system": "Cardiovascular",
+  "region": "Trunk",
+  "color": "#e0384a",
+  "note": "Assembled from chamber walls, valves and papillary muscles.",
+  "center": [
+   0.0214,
+   0.4068,
+   0.0234
+  ],
+  "size": [
+   0.1154,
+   0.1054,
+   0.1064
+  ],
+  "sourceFiles": [
+   "FJ2428",
+   "FJ2438",
+   "FJ2439",
+   "FJ2417",
+   "FJ2418",
+   "FJ2419",
+   "FJ2420",
+   "FJ2421",
+   "FJ2426",
+   "FJ2427",
+   "FJ2429",
+   "FJ2430",
+   "FJ2431",
+   "FJ2432",
+   "FJ2433",
+   "FJ2434",
+   "FJ2435",
+   "FJ2436",
+   "FJ2437"
+  ],
+  "conceptIds": [
+   "FMA13884",
+   "FMA7238",
+   "FMA7239",
+   "FMA7240",
+   "FMA7242",
+   "FMA7243",
+   "FMA7247",
+   "FMA7249",
+   "FMA7250",
+   "FMA7252",
+   "FMA7253",
+   "FMA7254",
+   "FMA7260",
+   "FMA7261",
+   "FMA7262",
+   "FMA7264",
+   "FMA7265",
+   "FMA9457",
+   "FMA9531"
+  ],
+  "spot": [
+   0.0191,
+   0.4066,
+   0.0242
+  ],
+  "tip": [
+   0.0371,
+   0.3944,
+   0.0742
+  ]
+ },
+ {
+  "id": "aorta",
+  "name": "Aorta",
+  "hindi": "महाधमनी",
+  "latin": "Aorta",
+  "system": "Cardiovascular",
+  "region": "Trunk",
+  "color": "#d6414d",
+  "note": null,
+  "center": [
+   0.014,
+   0.3119,
+   -0.0087
+  ],
+  "size": [
+   0.0417,
+   0.3703,
+   0.0924
+  ],
+  "sourceFiles": [
+   "FJ3413",
+   "FJ3411",
+   "FJ3427",
+   "FJ1931",
+   "FJ1932"
+  ],
+  "conceptIds": [
+   "FMA3736",
+   "FMA3768",
+   "FMA3784",
+   "FMA3789",
+   "FMA87217"
+  ],
+  "spot": [
+   0.0153,
+   0.313,
+   -0.0092
+  ]
+ },
+ {
+  "id": "vena_cava",
+  "name": "Venae cavae",
+  "hindi": "महाशिरा",
+  "latin": "Venae cavae",
+  "system": "Cardiovascular",
+  "region": "Trunk",
+  "color": "#4a78d8",
+  "note": null,
+  "center": [
+   -0.0144,
+   0.3104,
+   0.0162
+  ],
+  "size": [
+   0.0248,
+   0.3589,
+   0.0252
+  ],
+  "sourceFiles": [
+   "FJ3645",
+   "FJ3441",
+   "FJ3659"
+  ],
+  "conceptIds": [
+   "FMA10951",
+   "FMA4720"
+  ],
+  "spot": [
+   -0.0051,
+   0.3085,
+   0.0156
+  ]
+ },
+ {
+  "id": "pulmonary",
+  "name": "Pulmonary trunk and arteries",
+  "hindi": "फुफ्फुस धमनी",
+  "latin": "Truncus pulmonalis",
+  "system": "Cardiovascular",
+  "region": "Trunk",
+  "color": "#6a6fd0",
+  "note": null,
+  "center": [
+   0.0101,
+   0.4392,
+   0.0085
+  ],
+  "size": [
+   0.138,
+   0.0697,
+   0.1008
+  ],
+  "sourceFiles": [
+   "FJ2966",
+   "FJ2924",
+   "FJ3019"
+  ],
+  "conceptIds": [
+   "FMA50872",
+   "FMA50873",
+   "FMA8612"
+  ],
+  "spot": [
+   0.0055,
+   0.4475,
+   0.0037
+  ]
+ },
+ {
+  "id": "neck_vessels",
+  "name": "Major neck and chest vessels",
+  "hindi": "प्रमुख रक्त वाहिकाएँ",
+  "latin": "Vasa majora",
+  "system": "Cardiovascular",
+  "region": "Trunk",
+  "color": "#c9505c",
+  "note": null,
+  "center": [
+   -0.002,
+   0.5148,
+   0.0142
+  ],
+  "size": [
+   0.06,
+   0.0778,
+   0.0364
+  ],
+  "sourceFiles": [
+   "FJ3417",
+   "FJ3483",
+   "FJ3564",
+   "FJ3482",
+   "FJ3583"
+  ],
+  "conceptIds": [
+   "FMA3932",
+   "FMA3941",
+   "FMA4058",
+   "FMA4751",
+   "FMA4761"
+  ],
+  "spot": [
+   -0.0043,
+   0.5148,
+   0.0133
+  ]
+ },
+ {
+  "id": "trachea",
+  "name": "Trachea",
+  "hindi": "श्वासनली",
+  "latin": "Trachea",
+  "system": "Respiratory",
+  "region": "Trunk",
+  "color": "#8fd6e8",
+  "note": null,
+  "center": [
+   -0.0002,
+   0.5203,
+   -0.0063
+  ],
+  "size": [
+   0.0259,
+   0.1104,
+   0.0328
+  ],
+  "sourceFiles": [
+   "FJ2541"
+  ],
+  "conceptIds": [
+   "FMA7394"
+  ],
+  "spot": [
+   -0.0025,
+   0.5211,
+   -0.0114
+  ]
+ },
+ {
+  "id": "bronchi",
+  "name": "Bronchial tree",
+  "hindi": "श्वसनी वृक्ष",
+  "latin": "Arbor bronchialis",
+  "system": "Respiratory",
+  "region": "Trunk",
+  "color": "#55aef0",
+  "note": "Airways only. The lung surfaces are separate structures.",
+  "center": [
+   0.0032,
+   0.419,
+   -0.0009
+  ],
+  "size": [
+   0.2394,
+   0.2283,
+   0.1576
+  ],
+  "sourceFiles": [
+   "FJ2441",
+   "FJ2442",
+   "FJ2443",
+   "FJ2444",
+   "FJ2445",
+   "FJ2446",
+   "FJ2447",
+   "FJ2448",
+   "FJ2449",
+   "FJ2450",
+   "FJ2451",
+   "FJ2452",
+   "FJ2453",
+   "FJ2454",
+   "FJ2455",
+   "FJ2456",
+   "FJ2457",
+   "FJ2458",
+   "FJ2459",
+   "FJ2460",
+   "FJ2461",
+   "FJ2462",
+   "FJ2463",
+   "FJ2464",
+   "FJ2465",
+   "FJ2466",
+   "FJ2467",
+   "FJ2468",
+   "FJ2469",
+   "FJ2470",
+   "FJ2471",
+   "FJ2472",
+   "FJ2473",
+   "FJ2474",
+   "FJ2475",
+   "FJ2476",
+   "FJ2477",
+   "FJ2478",
+   "FJ2479",
+   "FJ2480",
+   "FJ2481",
+   "FJ2482",
+   "FJ2483",
+   "FJ2484",
+   "FJ2485",
+   "FJ2486",
+   "FJ2487",
+   "FJ2488",
+   "FJ2489",
+   "FJ2490",
+   "FJ2491",
+   "FJ2492",
+   "FJ2493",
+   "FJ2494",
+   "FJ2495",
+   "FJ2496",
+   "FJ2497",
+   "FJ2498",
+   "FJ2499",
+   "FJ2500",
+   "FJ2501",
+   "FJ2502",
+   "FJ2503",
+   "FJ2504",
+   "FJ2505",
+   "FJ2506",
+   "FJ2507",
+   "FJ2508",
+   "FJ2509",
+   "FJ2510",
+   "FJ2511",
+   "FJ2512",
+   "FJ2513",
+   "FJ2514",
+   "FJ2515",
+   "FJ2516",
+   "FJ2517",
+   "FJ2518",
+   "FJ2519",
+   "FJ2520",
+   "FJ2521",
+   "FJ2522",
+   "FJ2523",
+   "FJ2524",
+   "FJ2525",
+   "FJ2526",
+   "FJ2527",
+   "FJ2528",
+   "FJ2529",
+   "FJ2530",
+   "FJ2531",
+   "FJ2532",
+   "FJ2533",
+   "FJ2534",
+   "FJ2535",
+   "FJ2536",
+   "FJ2537",
+   "FJ2538",
+   "FJ2539",
+   "FJ2540"
+  ],
+  "conceptIds": [
+   "FMA68211",
+   "FMA68212",
+   "FMA68213",
+   "FMA68214",
+   "FMA68215",
+   "FMA68216",
+   "FMA68218",
+   "FMA68220",
+   "FMA68221",
+   "FMA68222",
+   "FMA68223",
+   "FMA68225",
+   "FMA68226",
+   "FMA68227",
+   "FMA68228",
+   "FMA68230",
+   "FMA68231",
+   "FMA68232",
+   "FMA68233",
+   "FMA68321",
+   "FMA68418",
+   "FMA7396"
+  ],
+  "spot": [
+   -0.0171,
+   0.4019,
+   -0.0069
+  ]
+ },
+ {
+  "id": "larynx",
+  "name": "Larynx cartilages",
+  "hindi": "स्वरयंत्र",
+  "latin": "Larynx",
+  "system": "Respiratory",
+  "region": "Head",
+  "color": "#a8dbe6",
+  "note": null,
+  "center": [
+   -0.0007,
+   0.5927,
+   0.007
+  ],
+  "size": [
+   0.0387,
+   0.051,
+   0.0309
+  ],
+  "sourceFiles": [
+   "FJ2808",
+   "FJ2440",
+   "FJ2770"
+  ],
+  "conceptIds": [
+   "FMA55099",
+   "FMA55130",
+   "FMA9615"
+  ],
+  "spot": [
+   0.0018,
+   0.5943,
+   0.0125
+  ]
+ },
+ {
+  "id": "diaphragm",
+  "name": "Diaphragm",
+  "hindi": "डायाफ्राम (मध्यपट)",
+  "latin": "Diaphragma",
+  "system": "Respiratory",
+  "region": "Trunk",
+  "color": "#c98a86",
+  "note": null,
+  "center": [
+   -0.0007,
+   0.2692,
+   0.0157
+  ],
+  "size": [
+   0.2432,
+   0.2068,
+   0.1794
+  ],
+  "sourceFiles": [
+   "FJ3131"
+  ],
+  "conceptIds": [
+   "FMA13295"
+  ],
+  "spot": [
+   -0.0026,
+   0.2806,
+   0.0101
+  ]
+ },
+ {
+  "id": "liver",
+  "name": "Liver",
+  "hindi": "यकृत (जिगर)",
+  "latin": "Hepar",
+  "system": "Digestive",
+  "region": "Trunk",
+  "color": "#c9712f",
+  "note": "Assembled from the caudate lobe and hepatovenous segments.",
+  "center": [
+   -0.0104,
+   0.2855,
+   0.0228
+  ],
+  "size": [
+   0.2095,
+   0.1552,
+   0.159
+  ],
+  "sourceFiles": [
+   "FJ2816",
+   "FJ1858",
+   "FJ2409",
+   "FJ2818",
+   "FJ2819",
+   "FJ2820",
+   "FJ2821",
+   "FJ2822",
+   "FJ2823",
+   "FJ2824"
+  ],
+  "conceptIds": [
+   "FMA13365",
+   "FMA15739",
+   "FMA15741",
+   "FMA15742",
+   "FMA15743",
+   "FMA15744",
+   "FMA15745",
+   "FMA15746",
+   "FMA15747"
+  ],
+  "spot": [
+   -0.0108,
+   0.2848,
+   0.0228
+  ],
+  "tip": [
+   -0.0545,
+   0.3055,
+   0.0946
+  ]
+ },
+ {
+  "id": "gallbladder",
+  "name": "Gallbladder",
+  "hindi": "पित्ताशय",
+  "latin": "Vesica biliaris",
+  "system": "Digestive",
+  "region": "Trunk",
+  "color": "#6fa64a",
+  "note": null,
+  "center": [
+   -0.0451,
+   0.2513,
+   0.0544
+  ],
+  "size": [
+   0.0364,
+   0.0404,
+   0.0484
+  ],
+  "sourceFiles": [
+   "FJ2817"
+  ],
+  "conceptIds": [
+   "FMA7202"
+  ],
+  "spot": [
+   -0.0396,
+   0.2491,
+   0.0557
+  ]
+ },
+ {
+  "id": "pancreas",
+  "name": "Pancreas",
+  "hindi": "अग्न्याशय",
+  "latin": "Pancreas",
+  "system": "Digestive",
+  "region": "Trunk",
+  "color": "#e6c15c",
+  "note": null,
+  "center": [
+   0.0124,
+   0.2212,
+   0.0209
+  ],
+  "size": [
+   0.1206,
+   0.0737,
+   0.051
+  ],
+  "sourceFiles": [
+   "FJ1895"
+  ],
+  "conceptIds": [
+   "FMA7198"
+  ],
+  "spot": [
+   0.0132,
+   0.2223,
+   0.0234
+  ]
+ },
+ {
+  "id": "esophagus",
+  "name": "Oesophagus",
+  "hindi": "ग्रासनली",
+  "latin": "Oesophagus",
+  "system": "Digestive",
+  "region": "Trunk",
+  "color": "#d29a8c",
+  "note": null,
+  "center": [
+   0.0074,
+   0.4332,
+   -0.0047
+  ],
+  "size": [
+   0.0324,
+   0.2744,
+   0.0579
+  ],
+  "sourceFiles": [
+   "FJ2563"
+  ],
+  "conceptIds": [
+   "FMA7131"
+  ],
+  "spot": [
+   0.0026,
+   0.4302,
+   -0.0238
+  ]
+ },
+ {
+  "id": "stomach",
+  "name": "Stomach",
+  "hindi": "आमाशय",
+  "latin": "Gaster",
+  "system": "Digestive",
+  "region": "Trunk",
+  "color": "#3fc1bb",
+  "note": null,
+  "center": [
+   0.0383,
+   0.2784,
+   0.0379
+  ],
+  "size": [
+   0.1345,
+   0.117,
+   0.1129
+  ],
+  "sourceFiles": [
+   "FJ2564"
+  ],
+  "conceptIds": [
+   "FMA7148"
+  ],
+  "spot": [
+   0.0275,
+   0.2775,
+   0.0388
+  ],
+  "tip": [
+   0.0649,
+   0.2593,
+   0.0906
+  ]
+ },
+ {
+  "id": "small_intestine",
+  "name": "Small intestine",
+  "hindi": "छोटी आँत",
+  "latin": "Intestinum tenue",
+  "system": "Digestive",
+  "region": "Trunk",
+  "color": "#8a6fd0",
+  "note": null,
+  "center": [
+   0.0098,
+   0.1212,
+   0.0437
+  ],
+  "size": [
+   0.1937,
+   0.2718,
+   0.0795
+  ],
+  "sourceFiles": [
+   "FJ2573",
+   "FJ2574",
+   "FJ2575",
+   "FJ2576",
+   "FJ2577",
+   "FJ2578",
+   "FJ2579",
+   "FJ2580",
+   "FJ2581",
+   "FJ2582",
+   "FJ2583",
+   "FJ2584",
+   "FJ2585",
+   "FJ2586",
+   "FJ2587",
+   "FJ2588",
+   "FJ2589",
+   "FJ2590",
+   "FJ2591",
+   "FJ2592",
+   "FJ2593",
+   "FJ2594",
+   "FJ2595",
+   "FJ2596",
+   "FJ2597",
+   "FJ2598",
+   "FJ2600",
+   "FJ2601",
+   "FJ2602",
+   "FJ2603",
+   "FJ2604",
+   "FJ2605",
+   "FJ2606",
+   "FJ2607",
+   "FJ2608",
+   "FJ2609",
+   "FJ2610",
+   "FJ2611",
+   "FJ2612",
+   "FJ2613",
+   "FJ2614",
+   "FJ2615",
+   "FJ2616",
+   "FJ2617",
+   "FJ2618",
+   "FJ2619",
+   "FJ2620",
+   "FJ2621",
+   "FJ2622",
+   "FJ2623",
+   "FJ2624",
+   "FJ2625",
+   "FJ2626",
+   "FJ2627",
+   "FJ2628"
+  ],
+  "conceptIds": [
+   "FMA14964",
+   "FMA14965",
+   "FMA14966",
+   "FMA16981",
+   "FMA16982",
+   "FMA16983",
+   "FMA7206"
+  ],
+  "spot": [
+   0.0116,
+   0.1218,
+   0.0606
+  ],
+  "tip": [
+   -0.0285,
+   0.0302,
+   0.0596
+  ]
+ },
+ {
+  "id": "large_intestine",
+  "name": "Large intestine",
+  "hindi": "बड़ी आँत",
+  "latin": "Intestinum crassum",
+  "system": "Digestive",
+  "region": "Trunk",
+  "color": "#35a9b8",
+  "note": "Incomplete: this dataset has no separate caecum or sigmoid colon mesh.",
+  "center": [
+   -0.0047,
+   0.091,
+   0.0041
+  ],
+  "size": [
+   0.2443,
+   0.3074,
+   0.1857
+  ],
+  "sourceFiles": [
+   "FJ2565",
+   "FJ2566",
+   "FJ2567",
+   "FJ2571",
+   "FJ2572",
+   "FJ2599"
+  ],
+  "conceptIds": [
+   "FMA11338",
+   "FMA14542",
+   "FMA14544",
+   "FMA14545",
+   "FMA14546",
+   "FMA14547"
+  ],
+  "spot": [
+   -0.0256,
+   0.0554,
+   -0.0098
+  ],
+  "tip": [
+   0.0309,
+   0.1995,
+   0.093
+  ]
+ },
+ {
+  "id": "kidney_l",
+  "name": "Left kidney",
+  "hindi": "बायाँ वृक्क (गुर्दा)",
+  "latin": "Ren sinister",
+  "system": "Urogenital",
+  "region": "Trunk",
+  "color": "#c1694f",
+  "note": null,
+  "center": [
+   0.0616,
+   0.2175,
+   -0.0201
+  ],
+  "size": [
+   0.0575,
+   0.1059,
+   0.0406
+  ],
+  "sourceFiles": [
+   "FJ3145"
+  ],
+  "conceptIds": [
+   "FMA7205"
+  ],
+  "spot": [
+   0.0623,
+   0.2174,
+   -0.0193
+  ]
+ },
+ {
+  "id": "kidney_r",
+  "name": "Right kidney",
+  "hindi": "दायाँ वृक्क (गुर्दा)",
+  "latin": "Ren dexter",
+  "system": "Urogenital",
+  "region": "Trunk",
+  "color": "#c1694f",
+  "note": null,
+  "center": [
+   -0.059,
+   0.199,
+   -0.0117
+  ],
+  "size": [
+   0.0571,
+   0.1044,
+   0.0472
+  ],
+  "sourceFiles": [
+   "FJ3147"
+  ],
+  "conceptIds": [
+   "FMA7204"
+  ],
+  "spot": [
+   -0.0542,
+   0.2002,
+   -0.0072
+  ]
+ },
+ {
+  "id": "ureters",
+  "name": "Ureters",
+  "hindi": "मूत्रवाहिनी",
+  "latin": "Ureteres",
+  "system": "Urogenital",
+  "region": "Trunk",
+  "color": "#e0b36a",
+  "note": null,
+  "center": [
+   0.0033,
+   0.1219,
+   -0.01
+  ],
+  "size": [
+   0.1522,
+   0.2614,
+   0.0594
+  ],
+  "sourceFiles": [
+   "FJ3144",
+   "FJ3146"
+  ],
+  "conceptIds": [
+   "FMA15571",
+   "FMA15572"
+  ],
+  "spot": [
+   0.0291,
+   0.1365,
+   0.0083
+  ]
+ },
+ {
+  "id": "bladder",
+  "name": "Urinary bladder",
+  "hindi": "मूत्राशय",
+  "latin": "Vesica urinaria",
+  "system": "Urogenital",
+  "region": "Trunk",
+  "color": "#e6b54f",
+  "note": null,
+  "center": [
+   -0.0008,
+   -0.0101,
+   -0.0076
+  ],
+  "size": [
+   0.0668,
+   0.0403,
+   0.0717
+  ],
+  "sourceFiles": [
+   "FJ3149"
+  ],
+  "conceptIds": [
+   "FMA15900"
+  ],
+  "spot": [
+   0.0054,
+   0.0051,
+   -0.0045
+  ]
+ },
+ {
+  "id": "prostate",
+  "name": "Prostate",
+  "hindi": "प्रोस्टेट ग्रंथि",
+  "latin": "Prostata",
+  "system": "Urogenital",
+  "region": "Trunk",
+  "color": "#c08a78",
+  "note": "Male reference anatomy.",
+  "center": [
+   -0.0007,
+   -0.0377,
+   -0.0195
+  ],
+  "size": [
+   0.0343,
+   0.0204,
+   0.032
+  ],
+  "sourceFiles": [
+   "FJ3139"
+  ],
+  "conceptIds": [
+   "FMA9600"
+  ],
+  "spot": [
+   -0.0008,
+   -0.0293,
+   -0.0187
+  ]
+ },
+ {
+  "id": "testes",
+  "name": "Testes",
+  "hindi": "वृषण",
+  "latin": "Testes",
+  "system": "Urogenital",
+  "region": "Trunk",
+  "color": "#c9a08c",
+  "note": "Male reference anatomy.",
+  "center": [
+   -0.0016,
+   -0.1156,
+   0.0524
+  ],
+  "size": [
+   0.0584,
+   0.0292,
+   0.0223
+  ],
+  "sourceFiles": [
+   "FJ3138",
+   "FJ3142"
+  ],
+  "conceptIds": [
+   "FMA7211",
+   "FMA7212"
+  ],
+  "spot": [
+   0.0075,
+   -0.1176,
+   0.0515
+  ]
+ },
+ {
+  "id": "cerebral_cortex",
+  "name": "Cerebral gyri",
+  "hindi": "प्रमस्तिष्क",
+  "latin": "Cerebrum",
+  "system": "Nervous",
+  "region": "Head",
+  "color": "#e2a3a8",
+  "note": "Assembled from individual gyri and lobules.",
+  "center": [
+   -0.0007,
+   0.752,
+   -0.0203
+  ],
+  "size": [
+   0.1408,
+   0.117,
+   0.1801
+  ],
+  "sourceFiles": [
+   "FJ1732",
+   "FJ1733",
+   "FJ1739",
+   "FJ1740",
+   "FJ1744",
+   "FJ1745",
+   "FJ1746",
+   "FJ1747",
+   "FJ1748",
+   "FJ1749",
+   "FJ1783",
+   "FJ1784",
+   "FJ1785",
+   "FJ1786",
+   "FJ1787",
+   "FJ1788",
+   "FJ1789",
+   "FJ1790",
+   "FJ1791",
+   "FJ1792",
+   "FJ1793",
+   "FJ1794",
+   "FJ1797",
+   "FJ1798",
+   "FJ1800",
+   "FJ1801",
+   "FJ1833",
+   "FJ1834",
+   "FJ1835",
+   "FJ1836",
+   "FJ1837",
+   "FJ1838",
+   "FJ1839",
+   "FJ1840",
+   "FJ1841",
+   "FJ1842"
+  ],
+  "conceptIds": [
+   "FMA256194",
+   "FMA72653",
+   "FMA72654",
+   "FMA72655",
+   "FMA72656",
+   "FMA72657",
+   "FMA72658",
+   "FMA72661",
+   "FMA72662",
+   "FMA72665",
+   "FMA72666",
+   "FMA72667",
+   "FMA72668",
+   "FMA72669",
+   "FMA72670",
+   "FMA72671",
+   "FMA72672",
+   "FMA72685",
+   "FMA72686",
+   "FMA72687",
+   "FMA72688",
+   "FMA72689",
+   "FMA72690",
+   "FMA72705",
+   "FMA72706",
+   "FMA72717",
+   "FMA72718",
+   "FMA72800",
+   "FMA72801",
+   "FMA72804",
+   "FMA72805",
+   "FMA72975",
+   "FMA72976",
+   "FMA72977",
+   "FMA72978"
+  ],
+  "spot": [
+   -0.0044,
+   0.7585,
+   -0.0216
+  ],
+  "tip": [
+   0.0319,
+   0.7422,
+   0.0558
+  ]
+ },
+ {
+  "id": "cerebellum",
+  "name": "Cerebellum",
+  "hindi": "अनुमस्तिष्क",
+  "latin": "Cerebellum",
+  "system": "Nervous",
+  "region": "Head",
+  "color": "#cf8d9c",
+  "note": null,
+  "center": [
+   -0.0007,
+   0.6939,
+   -0.0597
+  ],
+  "size": [
+   0.1065,
+   0.0533,
+   0.0563
+  ],
+  "sourceFiles": [
+   "FJ1781",
+   "FJ1830"
+  ],
+  "conceptIds": [
+   "FMA67944"
+  ],
+  "spot": [
+   -0.0007,
+   0.6914,
+   -0.0591
+  ]
+ },
+ {
+  "id": "brainstem",
+  "name": "Brainstem",
+  "hindi": "मस्तिष्क स्तंभ",
+  "latin": "Truncus encephali",
+  "system": "Nervous",
+  "region": "Head",
+  "color": "#d9b27a",
+  "note": null,
+  "center": [
+   -0.0006,
+   0.685,
+   -0.0259
+  ],
+  "size": [
+   0.0422,
+   0.081,
+   0.0458
+  ],
+  "sourceFiles": [
+   "FJ1769",
+   "FJ1770",
+   "FJ1775",
+   "FJ1817",
+   "FJ1822",
+   "FJ1831"
+  ],
+  "conceptIds": [
+   "FMA61993",
+   "FMA62004",
+   "FMA67943"
+  ],
+  "spot": [
+   -0.0006,
+   0.6854,
+   -0.0255
+  ]
+ },
+ {
+  "id": "deep_brain",
+  "name": "Deep brain structures",
+  "hindi": "मस्तिष्क की गहरी संरचनाएँ",
+  "latin": "Nuclei profundi",
+  "system": "Nervous",
+  "region": "Head",
+  "color": "#b99bd6",
+  "note": null,
+  "center": [
+   -0.0007,
+   0.7363,
+   -0.0147
+  ],
+  "size": [
+   0.0746,
+   0.054,
+   0.0916
+  ],
+  "sourceFiles": [
+   "FJ1742",
+   "FJ1753",
+   "FJ1754",
+   "FJ1757",
+   "FJ1759",
+   "FJ1760",
+   "FJ1776",
+   "FJ1782",
+   "FJ1802",
+   "FJ1805",
+   "FJ1807",
+   "FJ1808",
+   "FJ1823",
+   "FJ1827",
+   "FJ1829"
+  ],
+  "conceptIds": [
+   "FMA258714",
+   "FMA258716",
+   "FMA62008",
+   "FMA72713",
+   "FMA72714",
+   "FMA72826",
+   "FMA72827",
+   "FMA72828",
+   "FMA72829",
+   "FMA72830",
+   "FMA72831",
+   "FMA72832",
+   "FMA72833",
+   "FMA86464"
+  ],
+  "spot": [
+   -0.0017,
+   0.7377,
+   -0.0142
+  ]
+ },
+ {
+  "id": "pituitary",
+  "name": "Pituitary gland",
+  "hindi": "पीयूष ग्रंथि",
+  "latin": "Hypophysis",
+  "system": "Endocrine",
+  "region": "Head",
+  "color": "#f09a45",
+  "note": null,
+  "center": [
+   -0.0006,
+   0.7091,
+   0.0058
+  ],
+  "size": [
+   0.0123,
+   0.013,
+   0.0095
+  ],
+  "sourceFiles": [
+   "FJ1796"
+  ],
+  "conceptIds": [
+   "FMA13889"
+  ],
+  "spot": [
+   0.0001,
+   0.7115,
+   0.0059
+  ]
+ },
+ {
+  "id": "adrenals",
+  "name": "Adrenal glands",
+  "hindi": "अधिवृक्क ग्रंथि",
+  "latin": "Glandulae suprarenales",
+  "system": "Endocrine",
+  "region": "Trunk",
+  "color": "#f0b445",
+  "note": null,
+  "center": [
+   0.0065,
+   0.2569,
+   -0.0173
+  ],
+  "size": [
+   0.138,
+   0.0627,
+   0.0392
+  ],
+  "sourceFiles": [
+   "FJ3129",
+   "FJ3130"
+  ],
+  "conceptIds": [
+   "FMA15629",
+   "FMA15630"
+  ],
+  "spot": [
+   0.0277,
+   0.2555,
+   -0.0207
+  ]
+ },
+ {
+  "id": "spleen",
+  "name": "Spleen",
+  "hindi": "प्लीहा (तिल्ली)",
+  "latin": "Splen",
+  "system": "Lymphatic",
+  "region": "Trunk",
+  "color": "#9a4f78",
+  "note": null,
+  "center": [
+   0.0848,
+   0.2667,
+   -0.0063
+  ],
+  "size": [
+   0.0582,
+   0.0702,
+   0.0951
+  ],
+  "sourceFiles": [
+   "FJ2561"
+  ],
+  "conceptIds": [
+   "FMA7196"
+  ],
+  "spot": [
+   0.0843,
+   0.2678,
+   -0.0053
+  ]
+ },
+ {
+  "id": "thymus",
+  "name": "Thymus",
+  "hindi": "थाइमस (बालग्रंथि)",
+  "latin": "Thymus",
+  "system": "Lymphatic",
+  "region": "Trunk",
+  "color": "#d9a3c0",
+  "note": null,
+  "center": [
+   -0.0015,
+   0.4736,
+   0.0395
+  ],
+  "size": [
+   0.0466,
+   0.0722,
+   0.0395
+  ],
+  "sourceFiles": [
+   "FJ3150",
+   "FJ3151"
+  ],
+  "conceptIds": [
+   "FMA71194",
+   "FMA71195"
+  ],
+  "spot": [
+   -0.0005,
+   0.4733,
+   0.0357
+  ]
+ },
+ {
+  "id": "lung_r",
+  "name": "Right lung",
+  "hindi": "दायाँ फेफड़ा",
+  "latin": "Pulmo dexter",
+  "system": "Respiratory",
+  "region": "Trunk",
+  "color": "#4f9fe8",
+  "note": "From the Z-Anatomy atlas, aligned to the body by position (approximate).",
+  "center": [
+   -0.0667,
+   0.413,
+   0.0097
+  ],
+  "size": [
+   0.1285,
+   0.2596,
+   0.1857
+  ],
+  "sourceFiles": [
+   "Superior lobe of right lung",
+   "Middle lobe of right lung",
+   "Inferior lobe of right lung"
+  ],
+  "conceptIds": [],
+  "asset": "zanatomy",
+  "source": "Z-Anatomy (CC BY-SA 4.0)",
+  "spot": [
+   -0.0681,
+   0.4166,
+   0.0105
+  ],
+  "tip": [
+   -0.0607,
+   0.4751,
+   0.0427
+  ]
+ },
+ {
+  "id": "lung_l",
+  "name": "Left lung",
+  "hindi": "बायाँ फेफड़ा",
+  "latin": "Pulmo sinister",
+  "system": "Respiratory",
+  "region": "Trunk",
+  "color": "#4f9fe8",
+  "note": "From the Z-Anatomy atlas, aligned to the body by position (approximate).",
+  "center": [
+   0.0696,
+   0.4123,
+   0.0095
+  ],
+  "size": [
+   0.121,
+   0.2639,
+   0.1843
+  ],
+  "sourceFiles": [
+   "Superior lobe of left lung",
+   "Inferior lobe of left lung"
+  ],
+  "conceptIds": [],
+  "asset": "zanatomy",
+  "source": "Z-Anatomy (CC BY-SA 4.0)",
+  "spot": [
+   0.0679,
+   0.4148,
+   0.0095
+  ]
+ },
+ {
+  "id": "thyroid",
+  "name": "Thyroid gland",
+  "hindi": "थायरॉइड ग्रंथि",
+  "latin": "Glandula thyroidea",
+  "system": "Endocrine",
+  "region": "Head",
+  "color": "#f09a45",
+  "note": "From the Z-Anatomy atlas, aligned to the body by position (approximate).",
+  "center": [
+   -0.0006,
+   0.5829,
+   0.007
+  ],
+  "size": [
+   0.0486,
+   0.0341,
+   0.0416
+  ],
+  "sourceFiles": [
+   "Thyroid gland"
+  ],
+  "conceptIds": [],
+  "asset": "zanatomy",
+  "source": "Z-Anatomy (CC BY-SA 4.0)",
+  "spot": [
+   -0.0055,
+   0.5771,
+   0.0142
+  ]
+ },
+ {
+  "id": "spinal_cord",
+  "name": "Spinal cord",
+  "hindi": "मेरुरज्जु",
+  "latin": "Medulla spinalis",
+  "system": "Nervous",
+  "region": "Trunk",
+  "color": "#e8d27a",
+  "note": "From the Z-Anatomy atlas, aligned to the body by position (approximate).",
+  "center": [
+   -0.0001,
+   0.4128,
+   -0.0494
+  ],
+  "size": [
+   0.0148,
+   0.4905,
+   0.06
+  ],
+  "sourceFiles": [
+   "White matter of spinal cord"
+  ],
+  "conceptIds": [],
+  "asset": "zanatomy",
+  "source": "Z-Anatomy (CC BY-SA 4.0)",
+  "spot": [
+   -0.0009,
+   0.415,
+   -0.0701
+  ]
+ }
+]
