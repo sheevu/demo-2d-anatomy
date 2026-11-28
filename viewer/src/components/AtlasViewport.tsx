@@ -111,7 +111,7 @@ function CameraController() {
   );
 }
 
-function AnatomyScene({ models }: { models: ModelMeta[] }) {
+function AnatomyScene({ models, localLighting }: { models: ModelMeta[]; localLighting: boolean }) {
   const {
     bodyRegion,
     macroSystem,
@@ -167,7 +167,7 @@ function AnatomyScene({ models }: { models: ModelMeta[] }) {
     <>
       <SceneLighting />
       <CameraController />
-      <Environment preset="night" />
+      {!localLighting && <Environment preset="night" />}
 
       {/* Grid Floor */}
       <ContactShadows position={[0, -1.05, 0]} opacity={0.5} scale={3} blur={2.5} far={3} />
@@ -232,7 +232,7 @@ function LoadingSpinner() {
   );
 }
 
-export function AtlasViewport() {
+export function AtlasViewport({ localLighting = false }: { localLighting?: boolean }) {
   const [models, setModels] = useState<ModelMeta[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -263,7 +263,7 @@ export function AtlasViewport() {
         style={{ background: '#090D16' }}
       >
         <Suspense fallback={<LoadingSpinner />}>
-          {!loading && <AnatomyScene models={models} />}
+          {!loading && <AnatomyScene models={models} localLighting={localLighting} />}
         </Suspense>
       </Canvas>
     </div>

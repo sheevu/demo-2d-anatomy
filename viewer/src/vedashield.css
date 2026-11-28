@@ -1,0 +1,84 @@
+html:has(.veda-app), body:has(.veda-app), #root:has(.veda-app) {
+  height: auto;
+  min-height: 100%;
+  overflow: auto;
+}
+
+.veda-app {
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at 35% 0%, #12283c, #070e18 65%);
+  color: #eef7ff;
+}
+
+.veda-header, .veda-main {
+  width: min(1440px, 100%);
+  margin-inline: auto;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+}
+
+.veda-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.veda-header strong { font-size: 1.35rem; }
+.veda-header span, .veda-app a { color: #76e1f6; }
+.veda-main h1 { font-size: clamp(1.8rem, 4vw, 3.3rem); }
+.veda-main p, .veda-main footer { color: #abbbcd; line-height: 1.55; }
+.veda-main > p { margin-top: 0.4rem; }
+.veda-main footer { padding-block: 0.75rem; font-size: 0.875rem; }
+
+.veda-systems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-block: 1.25rem 0.8rem;
+}
+
+.veda-app button {
+  padding: 0.6rem 0.85rem;
+  color: inherit;
+  background: #122033;
+  border: 1px solid #354b61;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.veda-app button[aria-pressed="true"] {
+  color: #b6f2ff;
+  border-color: #6bdcf0;
+  background: #153a4b;
+}
+
+.veda-app :focus-visible {
+  outline: 2px solid #8ceaff;
+  outline-offset: 3px;
+}
+
+.veda-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 290px);
+  gap: 0.8rem;
+}
+
+.veda-viewport, .veda-details {
+  overflow: hidden;
+  border: 1px solid #344b61;
+  border-radius: 0.9rem;
+  background: #101c2b;
+}
+
+.veda-viewport { height: clamp(370px, 62vh, 720px); }
+.veda-details, .viewport-message { padding: 1.2rem; }
+.veda-details h2 { margin-bottom: 0.6rem; }
+.veda-details dl { margin-block: 1.2rem; }
+.veda-details dt { color: #a9bdcf; font-size: 0.82rem; }
+.veda-details dd { margin-bottom: 0.65rem; }
+
+@media (max-width: 760px) {
+  .veda-workspace { grid-template-columns: minmax(0, 1fr); }
+  .veda-viewport { height: clamp(320px, 54vh, 530px); }
+}
