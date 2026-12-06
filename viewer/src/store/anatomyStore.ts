@@ -185,8 +185,10 @@ export interface AnatomyState {
 
   // View parameters
   skinOpacity: number;
+  tissueOpacity: number;
   explodedView: boolean;
   cameraView: CameraView;
+  viewRevision: number;
   showLabels: boolean;
   searchQuery: string;
   clinicalDrawerOpen: boolean;
@@ -200,6 +202,7 @@ export interface AnatomyState {
   toggleHideModel: (fileId: string) => void;
   setIsolatedModel: (fileId: string | null) => void;
   setSkinOpacity: (opacity: number) => void;
+  setTissueOpacity: (opacity: number) => void;
   setExplodedView: (exploded: boolean) => void;
   setCameraView: (view: CameraView) => void;
   setShowLabels: (show: boolean) => void;
@@ -214,6 +217,7 @@ const defaultLayers = new Set<AnatomicalLayer>([
   'Visceral',
   'Vascular',
   'Nervous',
+  'Skin',
 ]);
 
 export const useAnatomyStore = create<AnatomyState>((set) => ({
@@ -227,8 +231,10 @@ export const useAnatomyStore = create<AnatomyState>((set) => ({
   hiddenModelIds: new Set<string>(),
 
   skinOpacity: 0.15,
+  tissueOpacity: 1,
   explodedView: false,
   cameraView: 'front',
+  viewRevision: 0,
   showLabels: true,
   searchQuery: '',
   clinicalDrawerOpen: false,
@@ -270,13 +276,14 @@ export const useAnatomyStore = create<AnatomyState>((set) => ({
   }),
 
   setSkinOpacity: (opacity) => set({ skinOpacity: opacity }),
+  setTissueOpacity: (opacity) => set({ tissueOpacity: opacity }),
   setExplodedView: (exploded) => set({ explodedView: exploded }),
   setCameraView: (view) => set({ cameraView: view }),
   setShowLabels: (show) => set({ showLabels: show }),
   setSearchQuery: (query) => set({ searchQuery: query }),
   setClinicalDrawerOpen: (open) => set({ clinicalDrawerOpen: open }),
 
-  resetAll: () => set({
+  resetAll: () => set((state) => ({
     bodyRegion: 'All',
     macroSystem: 'All',
     activeLayers: new Set<AnatomicalLayer>(defaultLayers),
@@ -285,10 +292,12 @@ export const useAnatomyStore = create<AnatomyState>((set) => ({
     isolatedModelId: null,
     hiddenModelIds: new Set<string>(),
     skinOpacity: 0.15,
+    tissueOpacity: 1,
     explodedView: false,
     cameraView: 'front',
+    viewRevision: state.viewRevision + 1,
     showLabels: true,
     searchQuery: '',
     clinicalDrawerOpen: false,
-  }),
+  })),
 }));

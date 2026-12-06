@@ -1,17 +1,10 @@
-import { Component, type ReactNode } from 'react';
+import { Component, useEffect, useState, type ReactNode } from 'react';
 import { AtlasViewport } from './components/AtlasViewport';
-import { useAnatomyStore, type MacroSystem } from './store/anatomyStore';
+import { ChapterStepper, LayerDock, StructureCard } from './components/ExplorationHUD';
+import type { ModelMeta } from './components/RealAnatomyMesh';
+import { useAnatomyStore, type AnatomicalLayer } from './store/anatomyStore';
+import { useAnatomyAR } from './xr/useAnatomyAR';
 import './vedashield.css';
-
-const systems: { value: MacroSystem; label: string }[] = [
-  { value: 'All', label: 'Whole body' },
-  { value: 'Nervous', label: 'Brain & nerves' },
-  { value: 'Cardiovascular', label: 'Heart & vessels' },
-  { value: 'Respiratory', label: 'Breathing' },
-  { value: 'Digestive', label: 'Digestion' },
-  { value: 'Urogenital', label: 'Urinary & reproductive' },
-  { value: 'Skeletal', label: 'Skeleton' },
-];
 
 class ViewportBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -28,55 +21,69 @@ class ViewportBoundary extends Component<{ children: ReactNode }, { failed: bool
 }
 
 export default function VedaShield() {
-  const { macroSystem, setMacroSystem, selectedModel, selectModel, isolatedModelId, setIsolatedModel, resetAll } =
-    useAnatomyStore();
+  const ar = useAnatomyAR();
+  const resetAll = useAnatomyStore((state) => state.resetAll);
+  const [models, setModels] = useState<ModelMeta[] | null>(null);
+  const [loadError, setLoadError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch('/models_manifest.json', { signal: controller.signal }).then(async (response) => {
+      if (!response.ok) throw new Error('Anatomy assets are unavailable.');
+      setModels(await response.json());
+    }).catch(() => {
+      if (!controller.signal.aborted) setLoadError(true);
+    });
+    return () => controller.abort();
+  }, [attempt]);
+
+  const layers = [...new Set(models?.map(({ layer }) => layer as AnatomicalLayer))];
+  const status = ar.tracking
+    ? ar.placed ? 'Tap a structure to focus it. Move around the model to change your viewpoint.'
+      : 'Aim at a floor, table, or wall. Tap when the placement ring appears.'
+    : ar.message;
 
   return (
-    <div className="veda-app">
-      <header className="veda-header">
+    <div ref={ar.overlay} className={ar.tracking ? 'veda-app is-ar' : 'veda-app'}>
+      <header className="veda-header" data-xr-ui>
         <strong>VedaShield <span>AI</span></strong>
-        <button onClick={resetAll}>Reset view</button>
+        <div className="veda-actions">
+          {ar.tracking ? (
+            <>
+              <button disabled={!ar.placed} onClick={ar.resetAnchor}>Reset anchor</button>
+              <button onClick={() => void ar.exit()}>Exit AR</button>
+            </>
+          ) : (
+            <>
+              <button onClick={resetAll}>Reset view</button>
+              <button className="veda-primary" disabled={!ar.supported || !models || ar.starting}
+                onClick={() => void ar.enter()}>{ar.starting ? 'Opening AR…' : 'Enter AR'}</button>
+            </>
+          )}
+        </div>
       </header>
       <main className="veda-main">
         <h1>Human Anatomy Explorer</h1>
-        <p>Choose a body system, then select a structure in the 3D view.</p>
-        <nav className="veda-systems" aria-label="Body systems">
-          {systems.map(({ value, label }) => (
-            <button key={value} aria-pressed={macroSystem === value} onClick={() => {
-              selectModel(null);
-              setMacroSystem(value);
-            }}>
-              {label}
-            </button>
-          ))}
-        </nav>
+        {(status || ar.message) && <p className="veda-status" role="status" data-xr-ui>{ar.message || status}</p>}
         <div className="veda-workspace">
+          {models && <LayerDock layers={layers} ar={ar} />}
           <section className="veda-viewport" aria-label="Interactive 3D anatomy">
             <ViewportBoundary>
-              <AtlasViewport localLighting />
+              {models ? <AtlasViewport localLighting ar={ar} models={models} /> : (
+                <div className="viewport-message" role="status">
+                  {loadError ? (
+                    <>
+                      <p>The anatomy assets could not load.</p>
+                      <button onClick={() => { setLoadError(false); setAttempt(attempt + 1); }}>Retry</button>
+                    </>
+                  ) : 'Loading anatomy assets…'}
+                </div>
+              )}
             </ViewportBoundary>
           </section>
-          <aside className="veda-details" aria-live="polite">
-            <h2>{selectedModel?.name ?? 'Structure details'}</h2>
-            {selectedModel ? (
-              <>
-                <p>{selectedModel.latin} · <span lang="hi">{selectedModel.hindi}</span></p>
-                <dl>
-                  <dt>System</dt><dd>{selectedModel.system}</dd>
-                  <dt>Region</dt><dd>{selectedModel.region}</dd>
-                  <dt>Anatomy ID</dt><dd>{selectedModel.conceptId}</dd>
-                </dl>
-                <button
-                  aria-pressed={isolatedModelId === selectedModel.fileId}
-                  onClick={() => setIsolatedModel(isolatedModelId ? null : selectedModel.fileId)}
-                >
-                  {isolatedModelId ? 'Show surrounding anatomy' : 'Isolate structure'}
-                </button>
-              </>
-            ) : (
-              <p>Drag to rotate. Scroll or pinch to zoom. Select a structure to see its anatomical labels.</p>
-            )}
-          </aside>
+          <StructureCard />
+          {models && <ChapterStepper models={models} />}
         </div>
         <footer>Educational anatomy atlas · BodyParts3D meshes · <a href="./reference.html">Open reference viewer</a></footer>
       </main>

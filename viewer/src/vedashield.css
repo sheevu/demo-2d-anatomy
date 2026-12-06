@@ -82,3 +82,119 @@ html:has(.veda-app), body:has(.veda-app), #root:has(.veda-app) {
   .veda-workspace { grid-template-columns: minmax(0, 1fr); }
   .veda-viewport { height: clamp(320px, 54vh, 530px); }
 }
+
+.veda-header { gap: 0.5rem; }
+.veda-header strong { white-space: nowrap; }
+.veda-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.veda-app button, .veda-app select, .veda-dock summary { min-height: 44px; }
+.veda-app button:disabled { opacity: 0.55; cursor: default; }
+.veda-app .veda-primary { background: #174c5c; border-color: #5adcd8; }
+.veda-status { margin: 0.4rem 0 0.85rem; }
+.veda-workspace {
+  position: relative;
+  margin-top: 1rem;
+  grid-template-areas: "viewport" "stepper" "details";
+  grid-template-columns: minmax(0, 1fr);
+}
+.veda-glass, .veda-stepper {
+  background: rgb(12 27 43 / 88%);
+  border: 1px solid #344b61;
+  border-radius: 0.9rem;
+}
+.veda-viewport { grid-area: viewport; }
+.veda-details { grid-area: details; }
+.veda-stepper {
+  grid-area: stepper;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  gap: 0.4rem;
+  padding: 0.4rem;
+}
+.veda-stepper select {
+  color: inherit;
+  background: #122033;
+  border: 1px solid #354b61;
+  border-radius: 0.6rem;
+  width: 100%;
+  padding-inline: 0.45rem;
+  font: inherit;
+}
+.veda-dock {
+  position: absolute;
+  z-index: 1;
+  top: 0.5rem;
+  left: 0.5rem;
+  width: min(205px, 55%);
+  overflow: auto;
+  max-height: min(310px, 48vh);
+}
+.veda-dock summary { padding: 0.65rem; cursor: pointer; }
+.veda-dock-content { display: grid; gap: 0.65rem; padding: 0 0.65rem 0.65rem; }
+.veda-dock fieldset { border: 0; }
+.veda-dock label { display: block; padding-block: 0.15rem; font-size: 0.9rem; }
+.veda-dock input[type="checkbox"] { margin-right: 0.45rem; }
+.veda-dock input[type="range"] { display: block; width: 100%; height: 24px; }
+.veda-dock output { color: #8ceaff; }
+@media (min-width: 761px) {
+  .veda-workspace {
+    grid-template-areas: "viewport details" "stepper details";
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 290px);
+  }
+}
+
+.veda-app.is-ar {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+  pointer-events: none;
+  min-height: 0;
+}
+.is-ar [data-xr-ui] { pointer-events: auto; }
+.is-ar .veda-header {
+  position: absolute;
+  inset: env(safe-area-inset-top, 0px) 0 auto;
+  z-index: 2;
+  padding: 0.5rem;
+}
+.is-ar .veda-header strong, .is-ar h1, .is-ar footer { display: none; }
+.is-ar .veda-header .veda-actions { margin-left: auto; }
+.is-ar .veda-main { padding: 0; width: 100%; }
+.is-ar .veda-workspace { display: contents; }
+.is-ar .veda-viewport { position: absolute; inset: 0; height: auto; background: transparent; border: 0; visibility: hidden; }
+.is-ar .veda-status {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(62px + env(safe-area-inset-bottom, 0px));
+  left: 0.5rem;
+  right: 0.5rem;
+  margin: 0;
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.65rem;
+  background: rgb(8 22 36 / 88%);
+  color: #e8f7ff;
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+.is-ar .veda-stepper {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(0.4rem + env(safe-area-inset-bottom, 0px));
+  left: 0.5rem;
+  right: 0.5rem;
+  max-width: 28rem;
+  margin-inline: auto;
+}
+.is-ar .veda-dock { top: calc(0.5rem + env(safe-area-inset-top, 0px)); width: min(180px, 42%); z-index: 3; }
+.is-ar .veda-details {
+  position: absolute;
+  z-index: 2;
+  top: calc(3.65rem + env(safe-area-inset-top, 0px));
+  right: 0.5rem;
+  width: min(230px, 47%);
+  max-height: 37vh;
+  overflow: auto;
+  padding: 0.55rem;
+  font-size: 0.8rem;
+}
+.is-ar .veda-details h2 { font-size: 0.95rem; }
+.is-ar .veda-details dl { display: none; }

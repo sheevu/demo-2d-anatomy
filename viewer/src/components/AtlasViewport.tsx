@@ -10,16 +10,18 @@ import {
   Html,
 } from '@react-three/drei';
 import type { OrbitControls as OrbitControlsType } from 'three-stdlib';
-import * as THREE from 'three';
+import { ARPlacement } from '../xr/ARPlacement';
+import type { AnatomyAR } from '../xr/useAnatomyAR';
+import type { AnatomicalLayer } from '../store/anatomyStore';
 import { RealAnatomyMesh } from './RealAnatomyMesh';
 import type { ModelMeta } from './RealAnatomyMesh';
 import { useAnatomyStore } from '../store/anatomyStore';
 
-function SceneLighting() {
+function SceneLighting({ shadows }: { shadows: boolean }) {
   return (
     <>
       {/* Surgical Key Light */}
-      <directionalLight position={[3, 8, 5]} intensity={1.8} castShadow shadow-mapSize={[2048, 2048]} />
+      <directionalLight position={[3, 8, 5]} intensity={1.8} castShadow={shadows} shadow-mapSize={[1024, 1024]} />
       {/* Cool Secondary Fill */}
       <directionalLight position={[-4, 4, 3]} intensity={0.9} color="#93C5FD" />
       {/* Deep Rim Light for Anatomical Definition */}
@@ -34,7 +36,7 @@ function SceneLighting() {
 
 function CameraController() {
   const controlsRef = useRef<OrbitControlsType>(null);
-  const { cameraView, selectedModel, bodyRegion } = useAnatomyStore();
+  const { cameraView, selectedModel, bodyRegion, viewRevision } = useAnatomyStore();
 
   useEffect(() => {
     const controls = controlsRef.current;
@@ -93,7 +95,7 @@ function CameraController() {
     controls.object.position.set(...targetPos);
     controls.target.set(0, targetY, 0);
     controls.update();
-  }, [cameraView, bodyRegion, selectedModel]);
+  }, [cameraView, bodyRegion, selectedModel, viewRevision]);
 
   return (
     <OrbitControls
@@ -111,7 +113,7 @@ function CameraController() {
   );
 }
 
-function AnatomyScene({ models, localLighting }: { models: ModelMeta[]; localLighting: boolean }) {
+function AnatomyScene({ models, localLighting, ar }: { models: ModelMeta[]; localLighting: boolean; ar?: AnatomyAR }) {
   const {
     bodyRegion,
     macroSystem,
@@ -120,6 +122,10 @@ function AnatomyScene({ models, localLighting }: { models: ModelMeta[]; localLig
     isolatedModelId,
     hiddenModelIds,
     explodedView,
+    activeLayers,
+    showLabels,
+    skinOpacity,
+    tissueOpacity,
     searchQuery,
     selectModel,
     hoverModel,
@@ -128,6 +134,8 @@ function AnatomyScene({ models, localLighting }: { models: ModelMeta[]; localLig
   // Filter models based on current navigation state
   const visibleModels = useMemo(() => {
     return models.filter((m) => {
+      if (!activeLayers.has(m.layer as AnatomicalLayer)) return false;
+
       // Isolate mode
       if (isolatedModelId && m.fileId !== isolatedModelId) return false;
       // Hidden
@@ -161,46 +169,42 @@ function AnatomyScene({ models, localLighting }: { models: ModelMeta[]; localLig
 
       return true;
     });
-  }, [models, bodyRegion, macroSystem, isolatedModelId, hiddenModelIds, searchQuery]);
+  }, [models, bodyRegion, macroSystem, isolatedModelId, hiddenModelIds, searchQuery, activeLayers]);
+
+  const tracking = ar?.tracking;
+  const meshes = visibleModels.map((m) => (
+    <RealAnatomyMesh
+      key={m.fileId}
+      meta={m}
+      isSelected={selectedModel?.fileId === m.fileId}
+      isHovered={!tracking && hoveredModel?.fileId === m.fileId}
+      exploded={explodedView}
+      opacity={m.layer === 'Skin' ? skinOpacity : tissueOpacity}
+      showLabel={showLabels && !tracking}
+      lightweight={localLighting}
+      onSelect={selectModel}
+      onHover={hoverModel}
+    />
+  ));
 
   return (
     <>
-      <SceneLighting />
-      <CameraController />
-      {!localLighting && <Environment preset="night" />}
-
-      {/* Grid Floor */}
-      <ContactShadows position={[0, -1.05, 0]} opacity={0.5} scale={3} blur={2.5} far={3} />
-      <Grid
-        args={[6, 6]}
-        position={[0, -1.06, 0]}
-        cellSize={0.2}
-        cellThickness={0.4}
-        cellColor="#1E293B"
-        sectionSize={1}
-        sectionThickness={1.2}
-        sectionColor="#334155"
-        fadeDistance={5}
-        fadeStrength={1.5}
-      />
-
-      {/* 3D Anatomical Meshes */}
-      {visibleModels.map((m) => (
-        <RealAnatomyMesh
-          key={m.fileId}
-          meta={m}
-          isSelected={selectedModel?.fileId === m.fileId}
-          isHovered={hoveredModel?.fileId === m.fileId}
-          exploded={explodedView}
-          onSelect={selectModel}
-          onHover={hoverModel}
-        />
-      ))}
-
-      {/* Orientation Gizmo */}
-      <GizmoHelper alignment="bottom-right" margin={[60, 60]}>
-        <GizmoViewport axisColors={['#EF4444', '#10B981', '#3B82F6']} labelColor="white" />
-      </GizmoHelper>
+      <SceneLighting shadows={!localLighting} />
+      {ar && tracking ? (
+        <ARPlacement ar={ar} tracking={tracking} selectModel={selectModel}>{meshes}</ARPlacement>
+      ) : (
+        <>
+          <CameraController />
+          {!localLighting && <Environment preset="night" />}
+          {!localLighting && <ContactShadows position={[0, -1.05, 0]} opacity={0.5} scale={3} blur={2.5} far={3} />}
+          <Grid position={[0, -1.06, 0]} args={[6, 6]} cellSize={0.2} cellColor="#1E293B"
+            sectionSize={1} sectionColor="#334155" fadeDistance={5} />
+          {meshes}
+          <GizmoHelper alignment="bottom-right" margin={[44, 44]}>
+            <GizmoViewport axisColors={['#EF4444', '#10B981', '#3B82F6']} labelColor="white" />
+          </GizmoHelper>
+        </>
+      )}
     </>
   );
 }
@@ -232,22 +236,28 @@ function LoadingSpinner() {
   );
 }
 
-export function AtlasViewport({ localLighting = false }: { localLighting?: boolean }) {
+export function AtlasViewport({ localLighting = false, ar, models: sharedModels }: {
+  localLighting?: boolean; ar?: AnatomyAR; models?: ModelMeta[];
+}) {
   const [models, setModels] = useState<ModelMeta[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('/models_manifest.json')
+    if (sharedModels) return;
+    const controller = new AbortController();
+    fetch('/models_manifest.json', { signal: controller.signal })
       .then((res) => res.json())
       .then((data: ModelMeta[]) => {
         setModels(data);
         setLoading(false);
       })
       .catch((err) => {
+        if (controller.signal.aborted) return;
         console.error('Failed to load models manifest:', err);
         setLoading(false);
       });
-  }, []);
+    return () => controller.abort();
+  }, [sharedModels]);
 
   return (
     <div style={{ width: '100%', height: '100%', position: 'relative' }}>
@@ -257,13 +267,16 @@ export function AtlasViewport({ localLighting = false }: { localLighting?: boole
           powerPreference: 'high-performance',
           logarithmicDepthBuffer: true,
         }}
-        shadows
-        dpr={[1, 2]}
-        camera={{ position: [0, 0.2, 2.4], fov: 50, near: 0.1, far: 50 }}
-        style={{ background: '#090D16' }}
+        shadows={!localLighting}
+        dpr={[1, localLighting ? 1.35 : 2]}
+        onCreated={({ gl }) => { if (ar) ar.renderer.current = gl; }}
+        camera={{ position: [0, 0.2, 2.4], fov: 50, near: 0.035, far: 50 }}
+        style={{ background: ar?.tracking ? 'transparent' : '#090D16' }}
       >
         <Suspense fallback={<LoadingSpinner />}>
-          {!loading && <AnatomyScene models={models} localLighting={localLighting} />}
+          {(sharedModels || !loading) && (
+            <AnatomyScene models={sharedModels ?? models} localLighting={localLighting} ar={ar} />
+          )}
         </Suspense>
       </Canvas>
     </div>

@@ -4,7 +4,6 @@ import { useAnatomyStore, CLINICAL_DATABASE } from '../store/anatomyStore';
 export function ClinicalDrawer() {
   const {
     selectedModel,
-    selectModel,
     clinicalDrawerOpen,
     setClinicalDrawerOpen,
     isolatedModelId,

@@ -28,12 +28,15 @@ interface RealAnatomyMeshProps {
   isHovered: boolean;
   exploded: boolean;
   opacity?: number;
+  showLabel?: boolean;
+  lightweight?: boolean;
   onSelect: (meta: ModelMeta) => void;
   onHover: (meta: ModelMeta | null) => void;
 }
 
 // Global cache for loaded OBJ objects to prevent re-fetching
-const objCache = new Map<string, THREE.Group>();
+const objLoader = new OBJLoader();
+const objCache = new Map<string, Promise<THREE.Group>>();
 
 export function RealAnatomyMesh({
   meta,
@@ -41,6 +44,8 @@ export function RealAnatomyMesh({
   isHovered,
   exploded,
   opacity = 1.0,
+  showLabel = true,
+  lightweight = false,
   onSelect,
   onHover,
 }: RealAnatomyMeshProps) {
@@ -52,44 +57,24 @@ export function RealAnatomyMesh({
     let active = true;
     const url = `/models/${meta.fileName}`;
 
-    if (objCache.has(meta.fileId)) {
-      const cloned = objCache.get(meta.fileId)!.clone();
-      if (active) {
-        setModelGroup(cloned);
-        computeCentroid(cloned);
-      }
-      return;
+    let pending = objCache.get(url);
+    if (!pending) {
+      pending = objLoader.loadAsync(url).catch((error) => {
+        objCache.delete(url);
+        throw error;
+      });
+      objCache.set(url, pending);
     }
-
-    const loader = new OBJLoader();
-    loader.load(
-      url,
-      (obj) => {
-        // Cache the original
-        objCache.set(meta.fileId, obj);
-        if (active) {
-          const cloned = obj.clone();
-          setModelGroup(cloned);
-          computeCentroid(cloned);
-        }
-      },
-      undefined,
-      (err) => {
-        console.warn(`Failed to load ${url}:`, err);
-      }
-    );
-
-    return () => {
-      active = false;
-    };
-  }, [meta.fileId, meta.fileName]);
-
-  const computeCentroid = (group: THREE.Group) => {
-    const box = new THREE.Box3().setFromObject(group);
-    const center = new THREE.Vector3();
-    box.getCenter(center);
-    setCentroid(center);
-  };
+    void pending.then((object) => {
+      if (!active) return;
+      const clone = object.clone();
+      const center = new THREE.Box3().setFromObject(clone).getCenter(new THREE.Vector3());
+      center.set(center.x * 0.001, center.z * 0.001 - 1, -center.y * 0.001);
+      setCentroid(center);
+      setModelGroup(clone);
+    }).catch((error) => console.warn(`Failed to load ${url}`, error));
+    return () => { active = false; };
+  }, [meta.fileName]);
 
   // Create PBR materials based on anatomical category
   const material = useMemo(() => {
@@ -116,17 +101,24 @@ export function RealAnatomyMesh({
       metalness = 0.1;
     }
 
-    return new THREE.MeshStandardMaterial({
-      color: isSelected ? new THREE.Color('#F59E0B') : baseColor,
-      roughness,
-      metalness,
-      transparent: opacity < 1.0,
+    const common = {
+      color: isSelected ? '#F59E0B' : baseColor,
+      transparent: opacity < 1,
       opacity,
+      depthWrite: opacity === 1,
       side: THREE.DoubleSide,
-      emissive: isSelected ? new THREE.Color('#B45309') : isHovered ? new THREE.Color('#334155') : new THREE.Color(0x000000),
-      emissiveIntensity: isSelected ? 0.6 : isHovered ? 0.3 : 0.0,
-    });
-  }, [meta.color, meta.layer, meta.system, isSelected, isHovered, opacity]);
+      forceSinglePass: lightweight,
+    };
+    const highlight = {
+      emissive: isSelected ? '#B45309' : isHovered ? '#334155' : '#000000',
+      emissiveIntensity: isSelected ? 0.6 : isHovered ? 0.3 : 0,
+    };
+    return lightweight
+      ? new THREE.MeshLambertMaterial({ ...common, ...highlight })
+      : new THREE.MeshStandardMaterial({ ...common, ...highlight, roughness, metalness });
+  }, [meta.color, meta.layer, meta.system, isSelected, isHovered, opacity, lightweight]);
+
+  useEffect(() => () => material.dispose(), [material]);
 
   // Apply material to all meshes inside loaded group
   useEffect(() => {
@@ -135,24 +127,21 @@ export function RealAnatomyMesh({
       if ((child as THREE.Mesh).isMesh) {
         const mesh = child as THREE.Mesh;
         mesh.material = material;
-        mesh.castShadow = true;
-        mesh.receiveShadow = true;
+        mesh.castShadow = !lightweight;
+        mesh.receiveShadow = !lightweight;
       }
     });
-  }, [modelGroup, material]);
+  }, [modelGroup, material, lightweight]);
 
-  // Exploded view animation
-  useFrame(() => {
+  const explodedOffset = useMemo(() => new THREE.Vector3(
+    centroid.x * 1.5, centroid.y * 0.22, centroid.z * 1.6,
+  ), [centroid]);
+  useFrame((_, delta) => {
     if (!groupRef.current) return;
-    if (exploded) {
-      // Offset outwards from origin (Z is anterior, X is lateral, Y is vertical)
-      const targetX = centroid.x * 1.5;
-      const targetY = centroid.y * 1.2;
-      const targetZ = centroid.z * 1.6;
-      groupRef.current.position.lerp(new THREE.Vector3(targetX, targetY, targetZ), 0.08);
-    } else {
-      groupRef.current.position.lerp(new THREE.Vector3(0, 0, 0), 0.1);
-    }
+    const position = groupRef.current.position;
+    const step = 1 - Math.exp(-8 * delta);
+    if (exploded) position.lerp(explodedOffset, step);
+    else position.multiplyScalar(1 - step);
   });
 
   if (!modelGroup) return null;
@@ -160,6 +149,7 @@ export function RealAnatomyMesh({
   return (
     <group
       ref={groupRef}
+      userData={{ anatomy: meta }}
       onClick={(e) => {
         e.stopPropagation();
         onSelect(meta);
@@ -190,7 +180,7 @@ export function RealAnatomyMesh({
       />
 
       {/* Interactive Leader-Line Label when selected or hovered */}
-      {(isSelected || isHovered) && (
+      {showLabel && (isSelected || isHovered) && (
         <Html
           position={[
             centroid.x + (centroid.x >= 0 ? 0.18 : -0.18),
