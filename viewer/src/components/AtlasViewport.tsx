@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef, useMemo, Suspense } from 'react';
-import { Canvas } from '@react-three/fiber';
+import { Vector3 } from 'three';
+import { Canvas, useFrame } from '@react-three/fiber';
 import {
   OrbitControls,
   Environment,
@@ -25,17 +26,18 @@ function SceneLighting({ shadows }: { shadows: boolean }) {
       {/* Cool Secondary Fill */}
       <directionalLight position={[-4, 4, 3]} intensity={0.9} color="#93C5FD" />
       {/* Deep Rim Light for Anatomical Definition */}
-      <directionalLight position={[0, 3, -6]} intensity={0.8} color="#38BDF8" />
+      <directionalLight position={[0, 3, -6]} intensity={0.8} color="#b9d4e7" />
       {/* Ambient */}
       <ambientLight intensity={0.5} />
       {/* Sub-pelvic warm fill */}
-      <pointLight position={[0, -2, 1.5]} intensity={0.4} color="#F59E0B" />
+      <pointLight position={[0, -2, 1.5]} intensity={0.18} color="#ffe6cb" />
     </>
   );
 }
 
 function CameraController() {
   const controlsRef = useRef<OrbitControlsType>(null);
+  const destination = useRef<{ position: Vector3; target: Vector3 } | null>(null);
   const { cameraView, selectedModel, bodyRegion, viewRevision } = useAnatomyStore();
 
   useEffect(() => {
@@ -43,19 +45,20 @@ function CameraController() {
     if (!controls) return;
 
     // Region focal points and camera distance
-    let targetY = 0.05;
+    let targetY = -0.08;
+    let targetX = 0;
+    let targetZ = 0;
     let camDistance = 2.3;
 
     if (selectedModel) {
-      let rawZ = 1200;
-      if (selectedModel.bounds_min && selectedModel.bounds_max) {
-        const minZ = parseFloat(selectedModel.bounds_min.split(',')[2] || '1200');
-        const maxZ = parseFloat(selectedModel.bounds_max.split(',')[2] || '1200');
-        rawZ = (minZ + maxZ) * 0.5;
+      const min = selectedModel.bounds_min.split(',').map(Number);
+      const max = selectedModel.bounds_max.split(',').map(Number);
+      if (min.length === 3 && max.length === 3 && [...min, ...max].every(Number.isFinite)) {
+        targetX = (min[0] + max[0]) * 0.0005;
+        targetY = (min[2] + max[2]) * 0.0005 - 1;
+        targetZ = -(min[1] + max[1]) * 0.0005;
+        camDistance = Math.max(0.38, Math.hypot(...max.map((v, i) => v - min[i])) * 0.0018);
       }
-      // BodyParts3D mm to scene Y coordinate: (rawZ * 0.001) - 1.0
-      targetY = (rawZ * 0.001) - 1.0;
-      camDistance = 0.65;
     } else {
 
       switch (bodyRegion) {
@@ -76,7 +79,7 @@ function CameraController() {
           camDistance = 1.4;
           break;
         default:
-          targetY = 0.05;
+          targetY = -0.08;
           camDistance = 2.3;
           break;
       }
@@ -92,13 +95,36 @@ function CameraController() {
     };
 
     const targetPos = angleViews[cameraView] || [0, targetY + 0.05, camDistance];
-    controls.object.position.set(...targetPos);
-    controls.target.set(0, targetY, 0);
-    controls.update();
+    const target = new Vector3(targetX, targetY, targetZ);
+    const position = new Vector3(targetPos[0] + targetX, targetPos[1], targetPos[2] + targetZ);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      controls.object.position.copy(position);
+      controls.target.copy(target);
+      controls.update();
+      return;
+    }
+    destination.current = { position, target };
   }, [cameraView, bodyRegion, selectedModel, viewRevision]);
+
+  useFrame((_, delta) => {
+    const controls = controlsRef.current;
+    const next = destination.current;
+    if (!controls || !next) return;
+    const blend = 1 - Math.exp(-8 * delta);
+    controls.object.position.lerp(next.position, blend);
+    controls.target.lerp(next.target, blend);
+    if (controls.object.position.distanceToSquared(next.position) < 0.000001 &&
+      controls.target.distanceToSquared(next.target) < 0.000001) {
+      controls.object.position.copy(next.position);
+      controls.target.copy(next.target);
+      destination.current = null;
+    }
+    controls.update();
+  });
 
   return (
     <OrbitControls
+      onStart={() => { destination.current = null; }}
       ref={controlsRef}
       target={[0, 0.05, 0]}
       minDistance={0.3}
@@ -126,6 +152,8 @@ function AnatomyScene({ models, localLighting, ar }: { models: ModelMeta[]; loca
     showLabels,
     skinOpacity,
     tissueOpacity,
+    sectionHeight,
+    hologram,
     searchQuery,
     selectModel,
     hoverModel,
@@ -181,7 +209,9 @@ function AnatomyScene({ models, localLighting, ar }: { models: ModelMeta[]; loca
       exploded={explodedView}
       opacity={m.layer === 'Skin' ? skinOpacity : tissueOpacity}
       showLabel={showLabels && !tracking}
-      lightweight={localLighting}
+      lightweight={Boolean(tracking) || (localLighting && matchMedia('(pointer: coarse)').matches && !hologram)}
+      sectionHeight={sectionHeight}
+      hologram={hologram}
       onSelect={selectModel}
       onHover={hoverModel}
     />
@@ -189,7 +219,7 @@ function AnatomyScene({ models, localLighting, ar }: { models: ModelMeta[]; loca
 
   return (
     <>
-      <SceneLighting shadows={!localLighting} />
+      <SceneLighting shadows={!tracking && !localLighting} />
       {ar && tracking ? (
         <ARPlacement ar={ar} tracking={tracking} selectModel={selectModel}>{meshes}</ARPlacement>
       ) : (
@@ -269,7 +299,7 @@ export function AtlasViewport({ localLighting = false, ar, models: sharedModels 
         }}
         shadows={!localLighting}
         dpr={[1, localLighting ? 1.35 : 2]}
-        onCreated={({ gl }) => { if (ar) ar.renderer.current = gl; }}
+        onCreated={({ gl }) => { gl.localClippingEnabled = true; if (ar) ar.renderer.current = gl; }}
         camera={{ position: [0, 0.2, 2.4], fov: 50, near: 0.035, far: 50 }}
         style={{ background: ar?.tracking ? 'transparent' : '#090D16' }}
       >

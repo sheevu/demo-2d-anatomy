@@ -1,2 +1,6 @@
 /node_modules/
 /dist/
+/public/anatomy-packs/
+/public/anatomy-packs.staging/
+/public/models/FJ3129.obj
+/public/models/FJ3130.obj

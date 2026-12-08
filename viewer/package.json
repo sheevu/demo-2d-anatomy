@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint src vite.config.ts",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "pack:atlas": "node tools/compress-atlas.mjs",
+    "predev": "node tools/stage-atlas.mjs",
+    "prebuild": "node tools/stage-atlas.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
@@ -19,13 +22,17 @@
     "zustand": "^5.0.15"
   },
   "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
     "@types/node": "^24.19.2",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
+    "@types/webxr": "0.5.24",
     "@vitejs/plugin-react": "^6.1.1",
+    "meshoptimizer": "^1.3.0",
     "oxlint": "^1.81.0",
     "typescript": "~6.0.2",
-    "vite": "^8.3.0",
-    "@types/webxr": "0.5.24"
+    "vite": "^8.3.0"
   }
 }

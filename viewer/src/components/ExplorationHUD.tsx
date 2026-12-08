@@ -10,14 +10,18 @@ const chapters: { system: MacroSystem; label: string; hotspot?: string }[] = [
   { system: 'Digestive', label: 'Digestion', hotspot: 'FJ2564' },
   { system: 'Urogenital', label: 'Urinary & reproductive', hotspot: 'FJ3145' },
   { system: 'Skeletal', label: 'Skeleton', hotspot: 'FJ3259' },
+  { system: 'Musculoskeletal', label: 'Muscles & bones', hotspot: 'FJ1500' },
+  { system: 'Endocrine', label: 'Endocrine structures', hotspot: 'FJ3129' },
+  { system: 'Lymphatic', label: 'Lymphatic structures', hotspot: 'FJ2561' },
 ];
 
 export function ChapterStepper({ models }: { models: ModelMeta[] }) {
   const { macroSystem, setMacroSystem, selectModel, hoverModel } = useAnatomyStore();
-  const index = Math.max(0, chapters.findIndex(({ system }) => system === macroSystem));
+  const available = chapters.filter(({ system }) => system === 'All' || models.some((model) => model.system === system));
+  const index = Math.max(0, available.findIndex(({ system }) => system === macroSystem));
 
   function goTo(next: number) {
-    const chapter = chapters[next];
+    const chapter = available[next];
     const hotspot = models.find(({ fileId }) => fileId === chapter.hotspot);
     const { activeLayers, toggleLayer } = useAnatomyStore.getState();
     if (hotspot && !activeLayers.has(hotspot.layer as AnatomicalLayer)) {
@@ -32,24 +36,34 @@ export function ChapterStepper({ models }: { models: ModelMeta[] }) {
     <nav className="veda-stepper" aria-label="Guided anatomy tour" data-xr-ui>
       <button disabled={index === 0} onClick={() => goTo(index - 1)} aria-label="Previous chapter">‹</button>
       <select aria-label="Chapter" value={index} onChange={(event) => goTo(Number(event.target.value))}>
-        {chapters.map(({ system, label }, step) => (
-          <option key={system} value={step}>{step + 1} / {chapters.length} · {label}</option>
+        {available.map(({ system, label }, step) => (
+          <option key={system} value={step}>{step + 1} / {available.length} · {label}</option>
         ))}
       </select>
-      <button disabled={index === chapters.length - 1} onClick={() => goTo(index + 1)} aria-label="Next chapter">›</button>
+      <button disabled={index === available.length - 1} onClick={() => goTo(index + 1)} aria-label="Next chapter">›</button>
     </nav>
   );
 }
 
 export function LayerDock({ layers, ar }: { layers: AnatomicalLayer[]; ar: AnatomyAR }) {
   const { activeLayers, toggleLayer, explodedView, setExplodedView, tissueOpacity, setTissueOpacity,
-    skinOpacity, setSkinOpacity } = useAnatomyStore();
+    skinOpacity, setSkinOpacity, sectionHeight, setSectionHeight, hologram, setHologram } = useAnatomyStore();
 
   return (
     <details className="veda-dock veda-glass" data-xr-ui>
       <summary>Layers &amp; view</summary>
       <div className="veda-dock-content">
         <button aria-pressed={explodedView} onClick={() => setExplodedView(!explodedView)}>Explode</button>
+        <button aria-pressed={sectionHeight !== undefined}
+          onClick={() => setSectionHeight(sectionHeight === undefined ? 0.2 : undefined)}>Cross-section</button>
+        {sectionHeight !== undefined && (
+          <label>
+            Section height
+            <input type="range" min={-1} max={0.8} step={0.02} value={sectionHeight}
+              onChange={(event) => setSectionHeight(event.target.valueAsNumber)} />
+          </label>
+        )}
+        {!ar.tracking && <button aria-pressed={hologram} onClick={() => setHologram(!hologram)}>Edge lighting</button>}
         <fieldset>
           <legend>Visible layers</legend>
           {layers.map((layer) => (

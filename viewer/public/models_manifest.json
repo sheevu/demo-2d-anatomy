@@ -754,7 +754,7 @@
     "latin": "Cartilago thyroidea",
     "hindi": "अवटु उपास्थि",
     "region": "Head",
-    "system": "Endocrine",
+    "system": "Respiratory",
     "layer": "Visceral",
     "color": "#48C9B0",
     "conceptId": "FMA55099",
@@ -1001,5 +1001,39 @@
     "bounds_min": "48.692700,-72.187800,327.905000",
     "bounds_max": "126.642000,-18.309500,764.753000",
     "size_kb": 330.1
+  },
+  {
+    "fileId": "FJ3129",
+    "fileName": "FJ3129.obj",
+    "name": "Left adrenal gland",
+    "latin": "Glandula suprarenalis sinistra",
+    "hindi": "बाईं अधिवृक्क ग्रंथि",
+    "region": "Trunk",
+    "system": "Endocrine",
+    "layer": "Visceral",
+    "color": "#C9895D",
+    "conceptId": "FMA15630",
+    "representationId": "BP9014",
+    "volume_cm3": 9.8894,
+    "bounds_min": "27.315000,-83.285500,1063.340000",
+    "bounds_max": "75.491600,-63.135000,1108.220000",
+    "size_kb": 241.6
+  },
+  {
+    "fileId": "FJ3130",
+    "fileName": "FJ3130.obj",
+    "name": "Right adrenal gland",
+    "latin": "Glandula suprarenalis dextra",
+    "hindi": "दाईं अधिवृक्क ग्रंथि",
+    "region": "Trunk",
+    "system": "Endocrine",
+    "layer": "Visceral",
+    "color": "#C9895D",
+    "conceptId": "FMA15629",
+    "representationId": "BP9132",
+    "volume_cm3": 5.6242,
+    "bounds_min": "-62.534400,-102.342000,1045.520000",
+    "bounds_max": "-30.630200,-75.105500,1087.800100",
+    "size_kb": 134.6
   }
 ]

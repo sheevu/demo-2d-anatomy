@@ -186,6 +186,8 @@ export interface AnatomyState {
   // View parameters
   skinOpacity: number;
   tissueOpacity: number;
+  sectionHeight: number | undefined;
+  hologram: boolean;
   explodedView: boolean;
   cameraView: CameraView;
   viewRevision: number;
@@ -203,6 +205,8 @@ export interface AnatomyState {
   setIsolatedModel: (fileId: string | null) => void;
   setSkinOpacity: (opacity: number) => void;
   setTissueOpacity: (opacity: number) => void;
+  setSectionHeight: (height: number | undefined) => void;
+  setHologram: (enabled: boolean) => void;
   setExplodedView: (exploded: boolean) => void;
   setCameraView: (view: CameraView) => void;
   setShowLabels: (show: boolean) => void;
@@ -232,6 +236,8 @@ export const useAnatomyStore = create<AnatomyState>((set) => ({
 
   skinOpacity: 0.15,
   tissueOpacity: 1,
+  sectionHeight: undefined,
+  hologram: false,
   explodedView: false,
   cameraView: 'front',
   viewRevision: 0,
@@ -277,6 +283,8 @@ export const useAnatomyStore = create<AnatomyState>((set) => ({
 
   setSkinOpacity: (opacity) => set({ skinOpacity: opacity }),
   setTissueOpacity: (opacity) => set({ tissueOpacity: opacity }),
+  setSectionHeight: (sectionHeight) => set({ sectionHeight }),
+  setHologram: (hologram) => set({ hologram }),
   setExplodedView: (exploded) => set({ explodedView: exploded }),
   setCameraView: (view) => set({ cameraView: view }),
   setShowLabels: (show) => set({ showLabels: show }),
@@ -293,6 +301,8 @@ export const useAnatomyStore = create<AnatomyState>((set) => ({
     hiddenModelIds: new Set<string>(),
     skinOpacity: 0.15,
     tissueOpacity: 1,
+    sectionHeight: undefined,
+    hologram: false,
     explodedView: false,
     cameraView: 'front',
     viewRevision: state.viewRevision + 1,

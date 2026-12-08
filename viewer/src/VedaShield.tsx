@@ -85,7 +85,7 @@ export default function VedaShield() {
           <StructureCard />
           {models && <ChapterStepper models={models} />}
         </div>
-        <footer>Educational anatomy atlas · BodyParts3D meshes · <a href="./reference.html">Open reference viewer</a></footer>
+        <footer>Educational anatomy atlas · <a href="./anatomy-credits.html">Model credits</a> · <a href="./reference.html">Open reference viewer</a></footer>
       </main>
     </div>
   );
